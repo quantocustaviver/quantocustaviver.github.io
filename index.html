@@ -187,6 +187,7 @@ select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 
 <li><strong>Mapa</strong>: limites dos 18 distritos de Portugal continental a partir do ficheiro aberto do projeto click_that_hood (Code for America), simplificados para a página. Desenho próprio.</li>
    <li>Os valores são aproximados e servem para comparar cidades, não para planear ao cêntimo. Última atualização: dezembro de 2026.</li>
   </ul>
+  <p class="note" style="margin-top:22px">Calculadora gratuita · <a href="politica-de-privacidade.html">Política de privacidade</a><span id="ckW" hidden> · <a href="#" id="ckL">Definições de cookies</a></span></p>
  </div>
 </section>
 
@@ -797,6 +798,7 @@ function report(){
   if(!dl){try{const u=URL.createObjectURL(new Blob([report()],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('PDF descarregado.')}catch(e){msg('Não foi possível criar o PDF aqui.')}return}
   try{const r=await dl.save({filename:name,data:report()});if(r&&r.status==='saved')msg('PDF descarregado.')}
   catch(e){const c=e&&e.code;msg(c==='declined'?'':c==='rate_limited'?'Espera um momento e tenta outra vez.':c==='host_unavailable'?'Abre a página num navegador ou computador para descarregar.':'Não foi possível criar o PDF aqui.')}})})();
+if(!(window.claude&&window.claude.use)){$('ckW').hidden=false;$('ckL').addEventListener('click',e=>{e.preventDefault();window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];googlefc.callbackQueue.push({'CONSENT_DATA_READY':()=>googlefc.showRevocationMessage()})})}
 }
 </script>
 </body>
