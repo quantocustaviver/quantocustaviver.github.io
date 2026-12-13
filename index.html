@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto custa viver em</title>
+<meta name="claude:search" content="Calculadora do custo de vida mensal nos 308 concelhos de Portugal, do Minho ao Algarve, Açores e Madeira. Pesquisa ou escolhe a cidade, a tipologia ou a área da casa em m², o número de adultos e crianças, o rendimento líquido e os passes de transporte de cada cidade ou o custo do carro pelo combustível e quilómetros, e vê a renda, a alimentação, as contas e o total, com comparação lado a lado entre duas cidades. Visual azul azulejo sobre branco, com barras horizontais.">
+<meta name="description" content="Calculadora gratuita do custo de vida mensal nos 308 concelhos de Portugal, Açores e Madeira: renda (INE), alimentação, contas, transportes e carro. Compara duas cidades.">
+<meta property="og:title" content="Quanto custa viver em… Portugal">
+<meta property="og:description" content="Custo de vida mensal nos 308 concelhos de Portugal, com rendas reais do INE. Compara duas cidades.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1d4ea8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d4ea8'/%3E%3Cpath d='M8 8h48v48H8z' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M8 8l48 48M56 8L8 56' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffd84a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--ink:light-dark(#0f1a2e,#eef2fa);--mute:light-dark(#566079,#a5b0c8);--blue:light-dark(#1d4ea8,#2a5fc4);--sky:light-dark(#e8eefb,#17233b);--acc:#ff6a3d;--line:light-dark(#d9e0ee,#26334f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,4vw,48px);align-items:center}
+.hint{font-size:14px;color:#c9d7f7;margin-top:14px}
+.map{margin:0;height:clamp(250px,40vw,470px);aspect-ratio:1070/1020}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.map{height:auto;width:min(100%,380px);justify-self:center}}
+.map svg{height:100%;width:100%;overflow:visible}
+.map path{fill:rgba(255,255,255,.13);stroke:rgba(255,255,255,.6);stroke-width:1.3;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
+.map path:hover{fill:rgba(255,255,255,.3)}
+.map path.b{fill:#ff6a3d}
+.map path.a{fill:#ffd84a}
+.map circle{fill:#0f1a2e;stroke:#fff;stroke-width:5}
+.map text{fill:#fff;font:700 46px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:#0f1a2e;stroke-width:10px;stroke-linejoin:round;pointer-events:none}
+.note.warn{color:#b4461f;font-weight:600}
+.map circle{pointer-events:none}.map line.ld{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:4 5}
+.map .ibox{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.35);stroke-width:2;stroke-dasharray:8 8}
+.map text.ilbl{font-size:34px;font-weight:600;fill:rgba(255,255,255,.85);stroke-width:0}
+.map path.isl{stroke-width:2;fill:rgba(255,255,255,.4)}.map path.isl.a{fill:#ffd84a;stroke:#ffd84a}.map path.isl.b{fill:#ff6a3d;stroke:#ff6a3d}.map text.inm{font-size:24px;font-weight:600;fill:rgba(255,255,255,.75);stroke-width:0}.map path.isl.no{cursor:default;pointer-events:none;opacity:.6}
+header.band{background:var(--blue);color:#fff;padding-bottom:clamp(90px,10vw,120px)}
+header h1{font-size:clamp(34px,5.4vw,52px)}
+header p{max-width:60ch;margin:12px 0 0;color:#dbe5fb}
+.tiles{display:flex;gap:6px;margin-bottom:18px}
+.tiles i{width:22px;height:22px;background:#fff;opacity:.9;border-radius:3px;background-image:radial-gradient(circle at 50% 50%,var(--blue) 0 4px,transparent 5px),linear-gradient(45deg,transparent 46%,var(--blue) 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--blue) 47% 53%,transparent 54%)}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(0,0,0,.18)}
+.share button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.share button:hover{background:rgba(0,0,0,.05)}
+.share #shMsg{font-size:13px;opacity:.75}
+</style>
+<header class="band">
+ <div class="wrap hero">
+  <div class="htxt">
+  <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <h1>Quanto custa viver <span id="tCity">em Lisboa</span>?</h1>
+  <p>Estimativa do custo mensal nos 308 concelhos de Portugal, do Minho ao Algarve, Açores e Madeira, com rendas reais de novos contratos (INE). Ajusta à tua vida e compara dois concelhos.</p>
+ <p class="hint">Clica num distrito ou numa ilha do mapa para ver a sua capital, ou pesquisa qualquer concelho em baixo.</p>
+  </div>
+  <figure class="map"><svg id="map" viewBox="-560 -10 1070 1020" role="img" aria-label="Mapa de Portugal dividido em distritos, com os Açores e a Madeira, e o concelho escolhido assinalado"></svg></figure>
+ </div>
+
+</header>
+
+<style>
+main{margin-top:clamp(-110px,-9vw,-80px)}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,30,80,.45)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--sky);padding:22px;display:grid;gap:16px;align-content:start}
+.pick{position:relative}
+.pick input[aria-invalid=true]{border-color:#c0321a;outline-color:#c0321a}
+.err{margin-top:6px;font-size:14px;color:light-dark(#c0321a,#ff8a6b);font-weight:600}
+.sug{position:absolute;left:0;right:0;top:76px;z-index:5;margin:0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 28px -12px rgba(10,30,80,.4);max-height:320px;overflow-y:auto}
+.sug li{padding:10px 12px;border-radius:6px;cursor:pointer;min-height:44px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sug li small{color:var(--mute);font-size:13px;text-align:right}
+.sug li[aria-selected=true],.sug li:hover{background:var(--sky)}
+.sug .none{cursor:default;color:var(--mute)}
+label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:6px 10px;font:inherit;font-size:15px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg.v{flex-direction:column}.seg.v button{display:flex;justify-content:space-between;gap:10px;text-align:left}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+#carBox .note,.tl{display:grid;gap:6px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.trow.on{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.tn{display:grid;gap:2px}.tn small{font-size:13px;color:var(--mute)}.tn .td{line-height:1.35}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--sky);color:var(--ink);font:600 20px/1 Archivo,system-ui,sans-serif;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{min-width:1.6em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.trn .note{margin-top:6px}
+.tmode{font-size:13px;color:var(--mute);margin-top:4px}
+.res{padding:clamp(18px,3vw,30px);display:grid;gap:18px;align-content:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.big{font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1}
+.big small{font-size:18px;font-weight:600;color:var(--mute)}
+.cname{font-weight:600;font-size:18px;margin-bottom:6px}
+.rng{font-size:14px;color:var(--mute);margin-top:4px}
+.tag{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:var(--sky);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue);border-radius:6px}
+.row.rent .bar span{background:var(--acc)}
+.bal{margin-top:8px;font-weight:600;color:light-dark(#1a7a4a,#5fd39a)}.bal.neg{color:light-dark(#c0321a,#ff8a6b)}
+.verdict{background:#ffd84a;color:#14161a;border-radius:10px;padding:12px 16px;font-weight:600}
+.verdict:empty{display:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute)}
+.facts strong{color:var(--ink)}
+</style>
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="calc">
+   <form id="f" onsubmit="return false">
+    <div class="pick"><label for="qA">Cidade</label><input id="qA" type="search" placeholder="Pesquisar concelho ou cidade…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sA" aria-autocomplete="list"><ul id="sA" class="sug" role="listbox" hidden></ul><div class="err" id="eA" role="alert" hidden></div><select id="cityA" hidden aria-hidden="true" tabindex="-1"></select></div>
+    <div class="pick"><label for="qB">Comparar com</label><input id="qB" type="search" placeholder="Opcional: pesquisar concelho ou cidade…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sB" aria-autocomplete="list"><ul id="sB" class="sug" role="listbox" hidden></ul><div class="err" id="eB" role="alert" hidden></div><select id="cityB" hidden aria-hidden="true" tabindex="-1"></select></div>
+    <div><span class="lbl">A casa é</span><div class="seg" id="ten"></div>
+     <div id="hvBox" style="margin-top:10px"><label for="hv" id="hvL">A tua renda (opcional, €/mês)</label><input id="hv" type="number" min="0" max="20000" step="10" inputmode="numeric"><div class="note" id="hvN" style="margin-top:4px"></div></div></div>
+    <div><span class="lbl">Tipologia</span><div class="seg" id="typ"></div></div>
+    <div><label for="area">Área (m²)</label><input id="area" type="number" min="15" max="500" step="1" inputmode="numeric"><div class="note" id="areaN" style="margin-top:4px">Escolhe uma tipologia ou escreve a área exata.</div></div>
+    <div><span class="lbl">Adultos em casa</span><div class="seg" id="ppl"></div></div>
+    <div><span class="lbl">Crianças em casa</span><div class="seg" id="kids"></div></div>
+    <div><span class="lbl">Gás natural em casa</span><div class="seg" id="gas"></div><div class="note" style="margin-top:4px">Sem gás natural, o fogão e a água quente passam para a fatura da luz. Nas ilhas não há gás natural canalizado.</div></div>
+    <div><label for="inc">Rendimento líquido mensal da casa (€)</label><input id="inc" type="number" min="0" max="50000" step="50" inputmode="numeric"><div class="note" style="margin-top:4px">Soma dos salários líquidos de todos os adultos. Os gastos com comida, restaurantes, lazer e energia ajustam-se a este valor.</div></div>
+    <div class="trn" id="trnA"></div>
+    <div class="trn" id="trnB"></div>
+    <div id="carBox" hidden><span class="lbl">O teu carro</span><div class="seg" id="fuel"></div>
+     <div class="cg"><div><label for="km">Km por dia</label><input id="km" type="number" min="0" max="500" step="1" inputmode="numeric"></div><div><label for="cons" id="consL">Consumo (L/100 km)</label><input id="cons" type="number" min="1" max="40" step="0.1" inputmode="decimal"></div></div>
+     <div class="note" id="carNote"></div></div>
+   </form>
+   <section class="res" aria-live="polite">
+    <div class="cols" id="out"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="facts" id="facts"></div>
+    <div class="share"><button type="button" id="bLink">Copiar link da simulação</button><button type="button" id="bPdf" hidden>Descarregar PDF</button><span id="shMsg" role="status" aria-live="polite"></span></div>
+   </section>
+  </div>
+ </div>
+</main>
+
+<style>
+.rank .row{grid-template-columns:12em minmax(0,1fr) 6em}
+#rank{max-height:560px;overflow-y:auto;padding-right:6px}
+.rank .row.on{font-weight:700}
+.rank .row.on .bar span{background:var(--acc)}
+</style>
+<section class="band rank">
+ <div class="wrap">
+  <h2>Renda de uma casa de <span id="rArea">55</span> m² em cada cidade</h2>
+  <p class="note" style="margin:0 0 14px">Renda por m² estimada para esta área a partir das medianas do INE por tipologia, vezes a área. Metade dos contratos ficou abaixo deste valor, metade acima.</p>
+  <div id="rank"></div>
+ </div>
+</section>
+
+<style>
+.src{background:var(--sky)}
+.src ul{margin:0;padding-left:1.2em;max-width:75ch}
+.src li{margin-bottom:8px}
+.src a{color:var(--blue)}
+:root[data-theme=dark] .src a{color:#9db9f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .src a{color:#9db9f2}}
+</style>
+<section class="band src">
+ <div class="wrap">
+  <h2>De onde vêm os números</h2>
+  <ul>
+   <li><strong>Rendas</strong>: renda mediana por m² dos novos contratos de arrendamento, por concelho e por tipologia, tirada diretamente da base de dados do INE (indicador 0014706, <a href="https://www.ine.pt">Estatísticas de Rendas da Habitação ao Nível Local</a>, 2.º trimestre de 2026, publicado a 29 de setembro de 2026). O preço por m² muda com o tamanho da casa: as casas pequenas são mais caras por m² do que as grandes. Por isso a calculadora usa o preço por m² da tipologia que escolheres (T0 e T1 juntos, T2, T3, e T4 ou mais, que inclui o T5) e multiplica-o pela área que escreveres. Um T1 de 90 m² usa o m² dos T0–T1; um T3 de 70 m² usa o m² dos T3. Em Loures e Matosinhos, a renda mediana das casas T4 ou mais (7,74 e 7,27 €/m²) dá uma renda total mais baixa do que a de um T3, provavelmente porque há poucos contratos dessas casas; aí a calculadora mantém pelo menos a renda de um T3. Metade dos contratos ficou abaixo destes valores, metade acima. Nos concelhos com menos de 100 mil habitantes, o INE não publica a renda por tipologia nem por trimestre: a calculadora usa a renda mediana dos últimos 12 meses até junho de 2026 (indicador 0014696) e reparte-a pelas tipologias com as proporções médias dos grandes concelhos do Norte ou, mais a sul, com as da própria sub-região publicadas pelo INE (Região de Aveiro, de Coimbra, de Leiria, Viseu Dão Lafões, Oeste, Médio Tejo, Lezíria do Tejo, Grande Lisboa, Península de Setúbal, as quatro sub-regiões do Alentejo e o Algarve; as Beiras usam as de Viseu Dão Lafões). Onde o INE não publica valor para o concelho (poucos contratos), usa a mediana dos concelhos vizinhos da mesma sub-região que têm valor, o que é menos fiável. Cada linha de renda diz qual destes casos se aplica.</li>
+   <li><strong>Transportes</strong>: cada cidade mostra os passes da sua rede. Navegante (Área Metropolitana de Lisboa) e Andante (Área Metropolitana do Porto): municipal 30 €, metropolitano 40 €; com o passe Família, uma casa com 3 ou mais pessoas paga no máximo dois passes do mesmo tipo. Podes combinar opções: por exemplo, uma pessoa com passe e outra de carro. Braga, autocarros TUB para residentes: 12 € (1 zona) ou 24 € (2 zonas), em vigor desde março de 2026; a Câmara propôs nova descida de 25% para 2027. <a href="https://www.cp.pt">Passe Ferroviário Verde</a> da CP: 20 € por 30 dias, válido em todos os comboios da CP (incluindo os urbanos de Lisboa e Porto desde 27 de setembro de 2026) e no Intercidades em 2.ª classe com reserva; não inclui Alfa Pendular. Crianças até 12 anos viajam grátis nas áreas metropolitanas de Lisboa e Porto, e há passe gratuito para jovens até 23 anos, por isso a calculadora não soma transporte para as crianças. Carro: combustível = km por dia × 30 dias × consumo × preço. Preços médios da <a href="https://precoscombustiveis.dgeg.gov.pt">DGEG</a> a 11 de dezembro de 2026: gasolina 95 simples 1,845 €/L, gasóleo simples 1,980 €/L, GPL auto 1,036 €/L (semana de 7 a 13 de dezembro). Elétrico: 0,20 €/kWh, perto do preço médio da eletricidade doméstica (ERSE), a carregar em casa. Consumos sugeridos (podes alterá-los): gasolina 6,5 L, gasóleo 5,5 L, GPL 8 L e elétrico 16 kWh por 100 km. Custos fixos estimados por carro: cerca de 120 € por mês (95 € no elétrico) para seguro, IUC, manutenção e estacionamento, sem prestação. O número de carros é o que indicares; todos fazem os mesmos quilómetros por dia. Os 17 concelhos da Área Metropolitana do Porto têm o Andante. Fora das áreas metropolitanas e de Braga (incluindo Coimbra, Leiria, Viseu e Santarém), cada concelho tem a sua rede local; a calculadora mostra um passe de autocarro local estimado em 30 € por mês, além do Passe Ferroviário Verde e do carro.</li>
+   <li><strong>Água, saneamento e lixo</strong>: fatura de cada concelho para um consumo de referência de 10 m³ por mês, com IVA e taxas, segundo o mapa de encargos tarifários da <a href="https://www.ersar.pt/pt_consumidor_tarifas-dos-servicos_encargos-tarifarios.html">ERSAR</a> (valores provisórios de 2026): Lisboa 26,32 €, Porto 27,90 €, Braga 27,57 €, Matosinhos 31,49 €, Almada 32,75 €, Oeiras 36,78 €, Sintra 38,30 €, Cascais 39,29 €, Vila Nova de Gaia 40,11 € e Loures 43,72 € (média do continente: 34,65 €). A calculadora ajusta ao tamanho da casa: conta cerca de 3,3 m³ por pessoa por mês e assume que perto de metade da fatura é fixa. Os restantes concelhos usam o valor do mesmo mapa (onde há mais de uma entidade gestora no concelho, como em Grândola, Santiago do Cacém ou Loulé, a média delas); onde a ERSAR não tem a parcela de um serviço (marcado como não reportado), a calculadora usa a média dessa parcela nos concelhos da mesma sub-região e assinala a linha como parte estimada.</li>
+   <li><strong>Alimentação, restaurantes e lazer</strong>: partem do <a href="https://www.ine.pt">Inquérito às Despesas das Famílias 2022/2023 do INE</a>, que mede quanto as famílias gastam por região. Por agregado e por ano: alimentação 3 000 € na Área Metropolitana de Lisboa e 3 206 € no Norte; restaurantes e alojamento 2 226 € e 2 041 €; lazer, desporto e cultura 898 € e 861 €. A calculadora divide estes valores por adulto equivalente (1 para o primeiro adulto, 0,5 por cada outro adulto e 0,3 por criança; em média, 1,64 por agregado), aplica uma estimativa de inflação até 2026 (+15% na alimentação, +12% em restaurantes e lazer) e ajusta ao rendimento: a comida cresce pouco quando o rendimento sobe, os restaurantes e o lazer crescem mais. Os concelhos do Norte usam os valores do Norte; os do Centro, do Oeste, do Médio Tejo e da Lezíria do Tejo usam os do Centro (alimentação 3 018 €, restaurantes e alojamento 1 880 €, lazer 643 €), o que é uma aproximação para o Oeste e o Vale do Tejo; os do Alentejo usam os do Alentejo (alimentação 3 206 €, restaurantes e alojamento 1 876 €, lazer 680 €); os do Algarve, os do Algarve (3 473 €, 2 499 € e 758 €); os da área de Lisboa, os da Área Metropolitana de Lisboa.</li>
+   <li><strong>Seguro do carro</strong>: prémio médio de 344 € por ano em Portugal (estudo da mediadora MUDEY, início de 2026). Não há dados recentes e fiáveis por cidade; com base em comparações antigas do ComparaJá.pt para o mesmo perfil de condutor, a calculadora põe os distritos de Lisboa e Porto um pouco acima da média e Braga um pouco mais (distrito de Lisboa +5%; distrito do Porto +8%; distrito de Braga +10%; Alto Minho +2%; Tâmega e Sousa +5%; distrito de Aveiro 0%; Alto Tâmega, Douro e Trás-os-Montes entre −3% e −5%; Coimbra, Leiria, Médio Tejo e Lezíria 0%; Oeste +2%; Viseu Dão Lafões −2%; Beiras −5%; Alentejo e Algarve −5%; Península de Setúbal −1%). O resto dos custos fixos do carro (IUC, manutenção, pneus, inspeção, estacionamento) é uma estimativa: cerca de 87 € por mês, 60 € no elétrico.</li>
+   <li><strong>Eletricidade e gás</strong>: faturas médias mensais da <a href="https://www.erse.pt">ERSE</a> no mercado regulado, com taxas e impostos, desde 1 de outubro de 2026. Eletricidade: casal sem filhos (3,45 kVA, 1 900 kWh por ano) 37,77 €; casal com dois filhos (6,9 kVA, 5 000 kWh por ano) 97,73 €. Gás natural: casal sem filhos (1 610 kWh por ano) 17,38 €; casal com dois filhos (3 407 kWh por ano) 32,53 €. Para outros tamanhos de casa a calculadora estima: uma pessoa sozinha 26 € de luz e 14 € de gás; três pessoas, o meio-termo entre os dois perfis; a partir de cinco, mais 25 € de luz e 7,50 € de gás por pessoa. Sem gás natural, soma à luz cerca de 80% do que seria a fatura do gás. Ajusta ainda um pouco ao rendimento (entre −10% e +15%). No mercado livre há ofertas mais baratas, por isso estes valores tendem a ficar do lado alto.</li>
+   <li><strong>Internet e crianças</strong>: estimativas a partir de faturas típicas. Cada criança soma cerca de 90 € por mês em roupa, material escolar e saúde.</li>
+   <li><strong>Intervalo provável</strong>: cada linha mostra de onde vem o número. Os valores oficiais (INE, ERSAR, DGEG, tarifários) têm uma margem pequena; as estimativas têm uma margem maior. O intervalo junta essas margens: renda ±15%, alimentação ±15%, lazer e restaurantes ±30%, eletricidade e gás ±20%, internet ±25%, custos fixos do carro ±30%, combustível ±10%, água ±10%, crianças ±40%.</li>
+   <li><strong>Açores e Madeira</strong>: rendas do INE (indicador 0014696, últimos 12 meses; tipologias a partir dos valores trimestrais regionais e do Funchal, indicador 0014706). Onde o INE não publica valor (concelhos pequenos), usa-se a mediana dos concelhos da mesma região, com margem maior. Gastos das famílias pelo IDEF de cada região autónoma. Combustíveis pelos preços máximos fixados pelos governos regionais (mais baratos do que no continente). Não há gás natural canalizado nem comboio, por isso a casa é toda elétrica e os transportes são autocarro ou carro. A água ainda não tem dados por concelho nas ilhas (a ERSAR só cobre o continente): usa-se a média do continente, assinalada como estimativa. No mapa, os Açores e a Madeira aparecem em caixas à esquerda do continente, com escalas próprias (contornos das ilhas: Natural Earth).</li>
+<li><strong>Casa própria e crédito</strong>: com casa própria, a renda sai das contas e entra uma estimativa de condomínio, seguro e IMI (cerca de 0,60 € por m² por mês, com margem de 50%). Com crédito, soma-se também a prestação que indicares. Se escreveres a tua renda real, é esse o valor usado. A cidade de comparação mostra sempre a renda mediana, para comparar.</li>
+<li><strong>Mapa</strong>: limites dos 18 distritos de Portugal continental a partir do ficheiro aberto do projeto click_that_hood (Code for America), simplificados para a página. Desenho próprio.</li>
+   <li>Os valores são aproximados e servem para comparar cidades, não para planear ao cêntimo. Última atualização: dezembro de 2026.</li>
+  </ul>
+ </div>
+</section>
+
+<script>
+{
+const C=[
+ {id:'lisboa',grp:'Área Metropolitana de Lisboa',n:'Lisboa',ll:[38.722,-9.139],m2:17.79,t:[21.26,17.33,16.14,14.66],w:26.32,rg:'aml',ins:1.05,net:'aml'},
+ {id:'cascais',grp:'Área Metropolitana de Lisboa',n:'Cascais',ll:[38.697,-9.420],m2:17.5,t:[19.77,16.67,16.67,15.19],w:39.29,rg:'aml',ins:1.05,net:'aml'},
+ {id:'oeiras',grp:'Área Metropolitana de Lisboa',n:'Oeiras',ll:[38.693,-9.310],m2:16.12,t:[18.69,15.66,13.92,14.44],w:36.78,rg:'aml',ins:1.05,net:'aml'},
+ {id:'porto',grp:'Área Metropolitana do Porto',n:'Porto',ll:[41.150,-8.610],pre:'no',m2:14.66,t:[16.77,13.05,11.29,9.38],w:27.90,rg:'norte',ins:1.08,net:'amp'},
+ {id:'almada',grp:'Península de Setúbal',n:'Almada',ll:[38.679,-9.157],m2:14.03,t:[16.57,13.72,12.45,12.72],w:32.75,rg:'aml',ins:0.99,net:'aml'},
+ {id:'loures',grp:'Área Metropolitana de Lisboa',n:'Loures',ll:[38.831,-9.168],m2:13.03,t:[15.03,12.94,12.44,7.74],w:43.72,rg:'aml',ins:1.05,net:'aml'},
+ {id:'matosinhos',grp:'Área Metropolitana do Porto',n:'Matosinhos',ll:[41.185,-8.690],m2:12.8,t:[15.24,12.33,10.70,7.27],w:31.49,rg:'norte',ins:1.08,net:'amp'},
+ {id:'sintra',grp:'Área Metropolitana de Lisboa',n:'Sintra',ll:[38.800,-9.380],m2:11.63,t:[13.12,11.76,9.46,8.33],w:38.30,rg:'aml',ins:1.05,net:'aml'},
+ {id:'gaia',grp:'Área Metropolitana do Porto',n:'Vila Nova de Gaia',ll:[41.124,-8.610],m2:11.11,t:[12.71,10.37,9.62,8.25],w:40.11,rg:'norte',ins:1.08,net:'amp'},
+ {id:'braga',grp:'Cávado',n:'Braga',ll:[41.551,-8.420],m2:9.05,t:[11.74,9.01,7.49,7.35],w:27.57,rg:'norte',ins:1.10,net:'braga'},
+ {id:'arcos-de-valdevez',n:'Arcos de Valdevez',ll:[41.846,-8.418],grp:'Alto Minho',m2:5.29,t:[6.55,5.10,4.46,3.48],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.19,ws:'ERSAR, parte estimada',rg:'norte',ins:1.02,net:'local'},
+ {id:'caminha',n:'Caminha',ll:[41.875,-8.830],grp:'Alto Minho',m2:6.67,t:[8.25,6.44,5.62,4.39],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:35.74,rg:'norte',ins:1.02,net:'local'},
+ {id:'melgaco',n:'Melgaço',ll:[42.113,-8.260],grp:'Alto Minho',m2:4.21,t:[5.21,4.06,3.55,2.77],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.10,rg:'norte',ins:1.02,net:'local'},
+ {id:'moncao',n:'Monção',ll:[42.077,-8.481],grp:'Alto Minho',m2:6.67,t:[8.25,6.44,5.62,4.39],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:24.33,rg:'norte',ins:1.02,net:'local'},
+ {id:'paredes-de-coura',n:'Paredes de Coura',ll:[41.912,-8.561],grp:'Alto Minho',m2:4.55,t:[5.63,4.39,3.83,2.99],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:39.62,rg:'norte',ins:1.02,net:'local'},
+ {id:'ponte-da-barca',n:'Ponte da Barca',ll:[41.807,-8.418],grp:'Alto Minho',m2:4.43,t:[5.48,4.27,3.73,2.91],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.12,rg:'norte',ins:1.02,net:'local'},
+ {id:'ponte-de-lima',n:'Ponte de Lima',ll:[41.767,-8.583],grp:'Alto Minho',m2:6.14,t:[7.60,5.92,5.17,4.04],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.19,ws:'ERSAR, parte estimada',rg:'norte',ins:1.02,net:'local'},
+ {id:'valenca',n:'Valença',ll:[42.028,-8.620],grp:'Alto Minho',m2:5.65,t:[6.99,5.45,4.76,3.72],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.20,rg:'norte',ins:1.02,net:'local'},
+ {id:'viana-do-castelo',n:'Viana do Castelo',ll:[41.693,-8.830],grp:'Alto Minho',m2:7.80,t:[9.65,7.53,6.57,5.13],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:43.73,rg:'norte',ins:1.02,net:'local'},
+ {id:'vila-nova-de-cerveira',n:'Vila Nova de Cerveira',ll:[41.940,-8.730],grp:'Alto Minho',m2:4.98,t:[6.16,4.80,4.19,3.28],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.67,rg:'norte',ins:1.02,net:'local'},
+ {id:'amares',n:'Amares',ll:[41.630,-8.350],grp:'Cávado',m2:6.06,t:[7.50,5.85,5.10,3.99],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.04,rg:'norte',ins:1.10,net:'local'},
+ {id:'barcelos',n:'Barcelos',ll:[41.531,-8.618],grp:'Cávado',m2:6.77,t:[9.83,6.67,5.72,3.80],rs:'INE',ru:0.15,w:35.06,rg:'norte',ins:1.10,net:'local'},
+ {id:'esposende',n:'Esposende',ll:[41.532,-8.780],grp:'Cávado',m2:7.78,t:[9.63,7.51,6.55,5.12],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.10,ws:'ERSAR, parte estimada',rg:'norte',ins:1.10,net:'local'},
+ {id:'terras-de-bouro',n:'Terras de Bouro',ll:[41.718,-8.309],grp:'Cávado',m2:6.59,t:[8.16,6.36,5.55,4.34],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:10.56,rg:'norte',ins:1.10,net:'local'},
+ {id:'vila-verde',n:'Vila Verde',ll:[41.649,-8.436],grp:'Cávado',m2:6.01,t:[7.44,5.80,5.06,3.95],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:28.28,rg:'norte',ins:1.10,net:'local'},
+ {id:'cabeceiras-de-basto',n:'Cabeceiras de Basto',ll:[41.513,-7.991],grp:'Ave',m2:4.43,t:[5.48,4.27,3.73,2.91],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.56,rg:'norte',ins:1.10,net:'local'},
+ {id:'fafe',n:'Fafe',ll:[41.450,-8.170],grp:'Ave',m2:4.84,t:[5.99,4.67,4.08,3.18],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.62,rg:'norte',ins:1.10,net:'local'},
+ {id:'guimaraes',n:'Guimarães',ll:[41.444,-8.296],grp:'Ave',m2:7.87,t:[11.73,7.02,6.04,4.72],rs:'INE',ru:0.15,w:36.06,rg:'norte',ins:1.10,net:'local'},
+ {id:'mondim-de-basto',n:'Mondim de Basto',ll:[41.413,-7.954],grp:'Ave',m2:5.51,t:[6.82,5.32,4.64,3.63],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:21.44,rg:'norte',ins:1.10,net:'local'},
+ {id:'povoa-de-lanhoso',n:'Póvoa de Lanhoso',ll:[41.578,-8.268],grp:'Ave',pre:'na',m2:5.00,t:[6.19,4.82,4.21,3.29],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.55,rg:'norte',ins:1.10,net:'local'},
+ {id:'vieira-do-minho',n:'Vieira do Minho',ll:[41.633,-8.141],grp:'Ave',m2:5.70,t:[7.05,5.50,4.80,3.75],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:28.54,rg:'norte',ins:1.10,net:'local'},
+ {id:'vila-nova-de-famalicao',n:'Vila Nova de Famalicão',ll:[41.408,-8.520],grp:'Ave',m2:7.58,t:[9.08,7.74,6.89,4.73],rs:'INE',ru:0.15,w:36.83,rg:'norte',ins:1.10,net:'local'},
+ {id:'vizela',n:'Vizela',ll:[41.378,-8.307],grp:'Ave',m2:5.51,t:[6.82,5.32,4.64,3.63],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.49,rg:'norte',ins:1.10,net:'local'},
+ {id:'arouca',n:'Arouca',ll:[40.928,-8.245],grp:'Área Metropolitana do Porto',m2:5.28,t:[6.53,5.09,4.45,3.47],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:41.72,rg:'norte',ins:1.00,net:'amp'},
+ {id:'espinho',n:'Espinho',ll:[41.007,-8.641],grp:'Área Metropolitana do Porto',m2:10.03,t:[12.41,9.68,8.45,6.60],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:40.32,ws:'ERSAR, parte estimada',rg:'norte',ins:1.00,net:'amp'},
+ {id:'santa-maria-da-feira',n:'Santa Maria da Feira',ll:[40.925,-8.543],grp:'Área Metropolitana do Porto',m2:7.03,t:[8.04,7.75,6.30,4.92],rs:'INE',ru:0.15,w:42.54,rg:'norte',ins:1.00,net:'amp'},
+ {id:'gondomar',n:'Gondomar',ll:[41.140,-8.532],grp:'Área Metropolitana do Porto',m2:9.23,t:[10.75,9.24,8.39,6.55],rs:'INE',ru:0.15,w:42.05,rg:'norte',ins:1.08,net:'amp'},
+ {id:'maia',n:'Maia',ll:[41.236,-8.620],grp:'Área Metropolitana do Porto',pre:'na',m2:10.04,t:[11.49,9.74,8.96,7.00],rs:'INE',ru:0.15,w:33.07,rg:'norte',ins:1.08,net:'amp'},
+ {id:'oliveira-de-azemeis',n:'Oliveira de Azeméis',ll:[40.840,-8.477],grp:'Área Metropolitana do Porto',m2:5.81,t:[7.19,5.61,4.89,3.82],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:44.33,ws:'ERSAR, parte estimada',rg:'norte',ins:1.00,net:'amp'},
+ {id:'paredes',n:'Paredes',ll:[41.205,-8.331],grp:'Área Metropolitana do Porto',m2:5.84,t:[7.23,5.63,4.92,3.84],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:40.78,rg:'norte',ins:1.08,net:'amp'},
+ {id:'povoa-de-varzim',n:'Póvoa de Varzim',ll:[41.383,-8.763],grp:'Área Metropolitana do Porto',pre:'na',m2:9.09,t:[11.25,8.77,7.66,5.98],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.45,rg:'norte',ins:1.08,net:'amp'},
+ {id:'santo-tirso',n:'Santo Tirso',ll:[41.343,-8.477],grp:'Área Metropolitana do Porto',m2:5.88,t:[7.28,5.67,4.95,3.87],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:44.02,rg:'norte',ins:1.08,net:'amp'},
+ {id:'sao-joao-da-madeira',n:'São João da Madeira',ll:[40.895,-8.490],grp:'Área Metropolitana do Porto',m2:7.30,t:[9.03,7.04,6.15,4.80],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:45.52,rg:'norte',ins:1.00,net:'amp'},
+ {id:'trofa',n:'Trofa',ll:[41.338,-8.560],grp:'Área Metropolitana do Porto',pre:'na',m2:7.59,t:[9.39,7.32,6.39,4.99],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:44.04,rg:'norte',ins:1.08,net:'amp'},
+ {id:'vale-de-cambra',n:'Vale de Cambra',ll:[40.849,-8.395],grp:'Área Metropolitana do Porto',m2:5.84,t:[7.23,5.63,4.92,3.84],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.65,rg:'norte',ins:1.00,net:'amp'},
+ {id:'valongo',n:'Valongo',ll:[41.189,-8.498],grp:'Área Metropolitana do Porto',m2:8.59,t:[10.63,8.29,7.23,5.65],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:45.78,rg:'norte',ins:1.08,net:'amp'},
+ {id:'vila-do-conde',n:'Vila do Conde',ll:[41.353,-8.745],grp:'Área Metropolitana do Porto',m2:8.67,t:[10.73,8.36,7.30,5.70],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.12,ws:'ERSAR, parte estimada',rg:'norte',ins:1.08,net:'amp'},
+ {id:'amarante',n:'Amarante',ll:[41.271,-8.082],grp:'Tâmega e Sousa',m2:4.84,t:[5.99,4.67,4.08,3.18],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:48.09,rg:'norte',ins:1.05,net:'local'},
+ {id:'baiao',n:'Baião',ll:[41.163,-8.035],grp:'Tâmega e Sousa',m2:4.26,t:[5.27,4.11,3.59,2.80],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:45.32,rg:'norte',ins:1.05,net:'local'},
+ {id:'castelo-de-paiva',n:'Castelo de Paiva',ll:[41.041,-8.271],grp:'Tâmega e Sousa',m2:4.20,t:[5.20,4.05,3.54,2.76],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.57,rg:'norte',ins:1.05,net:'local'},
+ {id:'celorico-de-basto',n:'Celorico de Basto',ll:[41.388,-8.004],grp:'Tâmega e Sousa',m2:3.75,t:[4.64,3.62,3.16,2.47],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:40.01,rg:'norte',ins:1.05,net:'local'},
+ {id:'cinfaes',n:'Cinfães',ll:[41.071,-8.090],grp:'Tâmega e Sousa',m2:4.24,t:[5.25,4.09,3.57,2.79],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:41.26,ws:'ERSAR, parte estimada',rg:'norte',ins:1.05,net:'local'},
+ {id:'felgueiras',n:'Felgueiras',ll:[41.364,-8.198],grp:'Tâmega e Sousa',m2:4.37,t:[5.41,4.22,3.68,2.88],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.32,ws:'ERSAR, parte estimada',rg:'norte',ins:1.05,net:'local'},
+ {id:'lousada',n:'Lousada',ll:[41.278,-8.284],grp:'Tâmega e Sousa',m2:4.86,t:[6.01,4.69,4.09,3.20],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.74,rg:'norte',ins:1.05,net:'local'},
+ {id:'marco-de-canaveses',n:'Marco de Canaveses',ll:[41.184,-8.149],grp:'Tâmega e Sousa',pre:'no',m2:4.88,t:[6.04,4.71,4.11,3.21],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:33.39,rg:'norte',ins:1.05,net:'local'},
+ {id:'pacos-de-ferreira',n:'Paços de Ferreira',ll:[41.276,-8.376],grp:'Tâmega e Sousa',m2:5.54,t:[6.86,5.34,4.67,3.65],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.12,rg:'norte',ins:1.05,net:'local'},
+ {id:'penafiel',n:'Penafiel',ll:[41.208,-8.283],grp:'Tâmega e Sousa',m2:5.74,t:[7.10,5.54,4.83,3.78],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:40.74,ws:'ERSAR, parte estimada',rg:'norte',ins:1.05,net:'local'},
+ {id:'resende',n:'Resende',ll:[41.105,-7.964],grp:'Tâmega e Sousa',m2:4.84,t:[5.99,4.67,4.08,3.18],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:11.95,rg:'norte',ins:1.05,net:'local'},
+ {id:'boticas',n:'Boticas',ll:[41.689,-7.668],grp:'Alto Tâmega e Barroso',m2:4.00,t:[4.95,3.86,3.37,2.63],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:31.28,rg:'norte',ins:0.97,net:'local'},
+ {id:'chaves',n:'Chaves',ll:[41.740,-7.471],grp:'Alto Tâmega e Barroso',m2:5.41,t:[6.70,5.22,4.56,3.56],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.52,rg:'norte',ins:0.97,net:'local'},
+ {id:'montalegre',n:'Montalegre',ll:[41.824,-7.791],grp:'Alto Tâmega e Barroso',m2:4.00,t:[4.95,3.86,3.37,2.63],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:25.30,ws:'ERSAR, parte estimada',rg:'norte',ins:0.97,net:'local'},
+ {id:'ribeira-de-pena',n:'Ribeira de Pena',ll:[41.522,-7.795],grp:'Alto Tâmega e Barroso',m2:4.00,t:[4.95,3.86,3.37,2.63],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:17.51,rg:'norte',ins:0.97,net:'local'},
+ {id:'valpacos',n:'Valpaços',ll:[41.607,-7.311],grp:'Alto Tâmega e Barroso',m2:3.81,t:[4.72,3.68,3.21,2.51],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.30,ws:'ERSAR, parte estimada',rg:'norte',ins:0.97,net:'local'},
+ {id:'vila-pouca-de-aguiar',n:'Vila Pouca de Aguiar',ll:[41.500,-7.643],grp:'Alto Tâmega e Barroso',m2:4.00,t:[4.95,3.86,3.37,2.63],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.91,rg:'norte',ins:0.97,net:'local'},
+ {id:'alijo',n:'Alijó',ll:[41.276,-7.475],grp:'Douro',m2:3.48,t:[4.31,3.36,2.93,2.29],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:15.81,rg:'norte',ins:0.97,net:'local'},
+ {id:'armamar',n:'Armamar',ll:[41.109,-7.692],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:25.76,rg:'norte',ins:0.97,net:'local'},
+ {id:'carrazeda-de-ansiaes',n:'Carrazeda de Ansiães',ll:[41.243,-7.307],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:24.36,rg:'norte',ins:0.97,net:'local'},
+ {id:'freixo-de-espada-a-cinta',n:'Freixo de Espada à Cinta',ll:[41.090,-6.807],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:36.01,rg:'norte',ins:0.97,net:'local'},
+ {id:'lamego',n:'Lamego',ll:[41.097,-7.810],grp:'Douro',m2:4.88,t:[6.04,4.71,4.11,3.21],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.00,rg:'norte',ins:0.97,net:'local'},
+ {id:'mesao-frio',n:'Mesão Frio',ll:[41.160,-7.889],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:39.06,rg:'norte',ins:0.97,net:'local'},
+ {id:'moimenta-da-beira',n:'Moimenta da Beira',ll:[40.982,-7.616],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:18.90,rg:'norte',ins:0.97,net:'local'},
+ {id:'murca',n:'Murça',ll:[41.405,-7.452],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:38.49,rg:'norte',ins:0.97,net:'local'},
+ {id:'penedono',n:'Penedono',ll:[40.989,-7.393],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:20.10,rg:'norte',ins:0.97,net:'local'},
+ {id:'peso-da-regua',n:'Peso da Régua',ll:[41.163,-7.789],grp:'Douro',pre:'no',m2:4.76,t:[5.89,4.59,4.01,3.13],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.24,rg:'norte',ins:0.97,net:'local'},
+ {id:'sabrosa',n:'Sabrosa',ll:[41.266,-7.574],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:36.73,ws:'ERSAR, parte estimada',rg:'norte',ins:0.97,net:'local'},
+ {id:'santa-marta-de-penaguiao',n:'Santa Marta de Penaguião',ll:[41.209,-7.784],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:42.77,rg:'norte',ins:0.97,net:'local'},
+ {id:'sao-joao-da-pesqueira',n:'São João da Pesqueira',ll:[41.148,-7.405],grp:'Douro',m2:4.31,t:[5.33,4.16,3.63,2.84],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.78,rg:'norte',ins:0.97,net:'local'},
+ {id:'sernancelhe',n:'Sernancelhe',ll:[40.899,-7.494],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:28.48,rg:'norte',ins:0.97,net:'local'},
+ {id:'tabuaco',n:'Tabuaço',ll:[41.117,-7.567],grp:'Douro',m2:3.61,t:[4.47,3.48,3.04,2.38],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:11.21,rg:'norte',ins:0.97,net:'local'},
+ {id:'tarouca',n:'Tarouca',ll:[41.016,-7.774],grp:'Douro',m2:3.25,t:[4.02,3.14,2.74,2.14],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.19,rg:'norte',ins:0.97,net:'local'},
+ {id:'torre-de-moncorvo',n:'Torre de Moncorvo',ll:[41.174,-7.051],grp:'Douro',m2:3.13,t:[3.87,3.02,2.64,2.06],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.48,rg:'norte',ins:0.97,net:'local'},
+ {id:'vila-nova-de-foz-coa',n:'Vila Nova de Foz Côa',ll:[41.083,-7.141],grp:'Douro',m2:3.01,t:[3.73,2.90,2.54,1.98],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:15.01,rg:'norte',ins:0.97,net:'local'},
+ {id:'vila-real',n:'Vila Real',ll:[41.300,-7.746],grp:'Douro',m2:6.29,t:[7.78,6.07,5.30,4.14],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.54,rg:'norte',ins:0.97,net:'local'},
+ {id:'alfandega-da-fe',n:'Alfândega da Fé',ll:[41.343,-6.962],grp:'Terras de Trás-os-Montes',m2:3.75,t:[4.64,3.62,3.16,2.47],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:27.95,rg:'norte',ins:0.95,net:'local'},
+ {id:'braganca',n:'Bragança',ll:[41.806,-6.757],grp:'Terras de Trás-os-Montes',m2:5.00,t:[6.19,4.82,4.21,3.29],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.44,ws:'ERSAR, parte estimada',rg:'norte',ins:0.95,net:'local'},
+ {id:'macedo-de-cavaleiros',n:'Macedo de Cavaleiros',ll:[41.538,-6.961],grp:'Terras de Trás-os-Montes',m2:3.75,t:[4.64,3.62,3.16,2.47],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.43,rg:'norte',ins:0.95,net:'local'},
+ {id:'miranda-do-douro',n:'Miranda do Douro',ll:[41.497,-6.300],grp:'Terras de Trás-os-Montes',m2:3.50,t:[4.33,3.38,2.95,2.30],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:15.34,rg:'norte',ins:0.95,net:'local'},
+ {id:'mirandela',n:'Mirandela',ll:[41.485,-7.182],grp:'Terras de Trás-os-Montes',m2:4.16,t:[5.15,4.01,3.50,2.74],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.57,rg:'norte',ins:0.95,net:'local'},
+ {id:'mogadouro',n:'Mogadouro',ll:[41.341,-6.712],grp:'Terras de Trás-os-Montes',m2:2.92,t:[3.61,2.82,2.46,1.92],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.51,rg:'norte',ins:0.95,net:'local'},
+ {id:'vila-flor',n:'Vila Flor',ll:[41.307,-7.153],grp:'Terras de Trás-os-Montes',m2:2.72,t:[3.37,2.62,2.29,1.79],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:9.90,rg:'norte',ins:0.95,net:'local'},
+ {id:'vimioso',n:'Vimioso',ll:[41.585,-6.528],grp:'Terras de Trás-os-Montes',m2:3.75,t:[4.64,3.62,3.16,2.47],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:19.14,rg:'norte',ins:0.95,net:'local'},
+ {id:'vinhais',n:'Vinhais',ll:[41.835,-7.001],grp:'Terras de Trás-os-Montes',m2:3.75,t:[4.64,3.62,3.16,2.47],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:21.15,ws:'ERSAR, parte estimada',rg:'norte',ins:0.95,net:'local'},
+ {id:'agueda',n:'Águeda',ll:[40.574,-8.448],grp:'Região de Aveiro',m2:6.26,t:[9.00,6.09,4.57,3.36],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.20,rg:'centro',ins:1.00,net:'local'},
+ {id:'albergaria-a-velha',n:'Albergaria-a-Velha',ll:[40.693,-8.481],grp:'Região de Aveiro',m2:6.78,t:[9.75,6.60,4.95,3.64],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:47.03,rg:'centro',ins:1.00,net:'local'},
+ {id:'anadia',n:'Anadia',ll:[40.437,-8.435],grp:'Região de Aveiro',m2:5.96,t:[8.57,5.80,4.35,3.20],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.18,rg:'centro',ins:1.00,net:'local'},
+ {id:'aveiro',n:'Aveiro',ll:[40.640,-8.653],grp:'Região de Aveiro',m2:9.75,t:[14.02,9.49,7.11,5.24],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:40.27,rg:'centro',ins:1.00,net:'local'},
+ {id:'estarreja',n:'Estarreja',ll:[40.754,-8.571],grp:'Região de Aveiro',m2:6.11,t:[8.79,5.94,4.46,3.28],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.20,rg:'centro',ins:1.00,net:'local'},
+ {id:'ilhavo',n:'Ílhavo',ll:[40.600,-8.667],grp:'Região de Aveiro',m2:8.40,t:[12.08,8.17,6.13,4.51],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:43.66,rg:'centro',ins:1.00,net:'local'},
+ {id:'mealhada',n:'Mealhada',ll:[40.378,-8.449],grp:'Região de Aveiro',pre:'na',m2:5.35,t:[7.69,5.21,3.90,2.87],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.74,rg:'centro',ins:1.00,net:'local'},
+ {id:'murtosa',n:'Murtosa',ll:[40.737,-8.639],grp:'Região de Aveiro',pre:'na',m2:6.24,t:[8.97,6.07,4.55,3.35],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.20,rg:'centro',ins:1.00,net:'local'},
+ {id:'oliveira-do-bairro',n:'Oliveira do Bairro',ll:[40.515,-8.494],grp:'Região de Aveiro',m2:6.13,t:[8.82,5.96,4.47,3.29],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:44.03,rg:'centro',ins:1.00,net:'local'},
+ {id:'ovar',n:'Ovar',ll:[40.859,-8.626],grp:'Região de Aveiro',m2:7.50,t:[10.79,7.30,5.47,4.03],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:47.01,rg:'centro',ins:1.00,net:'local'},
+ {id:'sever-do-vouga',n:'Sever do Vouga',ll:[40.733,-8.367],grp:'Região de Aveiro',m2:4.61,t:[6.63,4.49,3.36,2.48],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:41.94,ws:'ERSAR, parte estimada',rg:'centro',ins:1.00,net:'local'},
+ {id:'vagos',n:'Vagos',ll:[40.556,-8.682],grp:'Região de Aveiro',m2:6.34,t:[9.12,6.17,4.62,3.41],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:43.43,rg:'centro',ins:1.00,net:'local'},
+ {id:'arganil',n:'Arganil',ll:[40.218,-8.054],grp:'Região de Coimbra',m2:4.53,t:[6.07,4.67,3.64,2.45],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.94,rg:'centro',ins:1.00,net:'local'},
+ {id:'cantanhede',n:'Cantanhede',ll:[40.346,-8.594],grp:'Região de Coimbra',m2:6.00,t:[8.03,6.19,4.82,3.25],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.34,rg:'centro',ins:1.00,net:'local'},
+ {id:'coimbra',n:'Coimbra',ll:[40.211,-8.429],grp:'Região de Coimbra',m2:9.77,t:[11.73,9.54,7.83,4.70],rs:'INE',ru:0.15,w:36.20,rg:'centro',ins:1.00,net:'local'},
+ {id:'condeixa-a-nova',n:'Condeixa-a-Nova',ll:[40.114,-8.497],grp:'Região de Coimbra',m2:6.54,t:[8.76,6.74,5.26,3.54],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:35.03,rg:'centro',ins:1.00,net:'local'},
+ {id:'figueira-da-foz',n:'Figueira da Foz',ll:[40.150,-8.860],grp:'Região de Coimbra',pre:'na',m2:8.20,t:[10.98,8.46,6.59,4.44],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.00,rg:'centro',ins:1.00,net:'local'},
+ {id:'gois',n:'Góis',ll:[40.157,-8.110],grp:'Região de Coimbra',m2:5.90,t:[7.90,6.08,4.74,3.20],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'lousa',n:'Lousã',ll:[40.112,-8.247],grp:'Região de Coimbra',pre:'na',m2:5.48,t:[7.34,5.65,4.41,2.97],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'mira',n:'Mira',ll:[40.428,-8.737],grp:'Região de Coimbra',m2:6.30,t:[8.44,6.50,5.06,3.41],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.98,rg:'centro',ins:1.00,net:'local'},
+ {id:'miranda-do-corvo',n:'Miranda do Corvo',ll:[40.093,-8.333],grp:'Região de Coimbra',m2:6.40,t:[8.57,6.60,5.14,3.47],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.24,rg:'centro',ins:1.00,net:'local'},
+ {id:'montemor-o-velho',n:'Montemor-o-Velho',ll:[40.172,-8.684],grp:'Região de Coimbra',m2:6.45,t:[8.64,6.65,5.19,3.49],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.89,rg:'centro',ins:1.00,net:'local'},
+ {id:'mortagua',n:'Mortágua',ll:[40.396,-8.232],grp:'Região de Coimbra',m2:4.48,t:[6.00,4.62,3.60,2.43],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.15,rg:'centro',ins:1.00,net:'local'},
+ {id:'oliveira-do-hospital',n:'Oliveira do Hospital',ll:[40.360,-7.862],grp:'Região de Coimbra',m2:4.56,t:[6.11,4.70,3.67,2.47],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.61,rg:'centro',ins:1.00,net:'local'},
+ {id:'pampilhosa-da-serra',n:'Pampilhosa da Serra',ll:[40.046,-7.951],grp:'Região de Coimbra',pre:'na',m2:5.90,t:[7.90,6.08,4.74,3.20],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'penacova',n:'Penacova',ll:[40.270,-8.281],grp:'Região de Coimbra',m2:4.48,t:[6.00,4.62,3.60,2.43],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:35.17,rg:'centro',ins:1.00,net:'local'},
+ {id:'penela',n:'Penela',ll:[40.030,-8.390],grp:'Região de Coimbra',m2:5.44,t:[7.28,5.61,4.37,2.95],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'soure',n:'Soure',ll:[40.059,-8.626],grp:'Região de Coimbra',m2:5.90,t:[7.90,6.08,4.74,3.20],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.35,rg:'centro',ins:1.00,net:'local'},
+ {id:'tabua',n:'Tábua',ll:[40.360,-8.030],grp:'Região de Coimbra',m2:4.56,t:[6.11,4.70,3.67,2.47],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.13,rg:'centro',ins:1.00,net:'local'},
+ {id:'vila-nova-de-poiares',n:'Vila Nova de Poiares',ll:[40.210,-8.258],grp:'Região de Coimbra',m2:4.90,t:[6.56,5.05,3.94,2.65],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'alvaiazere',n:'Alvaiázere',ll:[39.826,-8.383],grp:'Região de Leiria',m2:4.51,t:[6.19,4.55,3.90,2.91],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'ansiao',n:'Ansião',ll:[39.911,-8.436],grp:'Região de Leiria',m2:5.00,t:[6.86,5.05,4.32,3.22],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'batalha',n:'Batalha',ll:[39.660,-8.825],grp:'Região de Leiria',pre:'na',m2:6.48,t:[8.89,6.54,5.60,4.18],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:19.30,rg:'centro',ins:1.00,net:'local'},
+ {id:'castanheira-de-pera',n:'Castanheira de Pêra',ll:[40.007,-8.211],grp:'Região de Leiria',m2:5.00,t:[6.86,5.05,4.32,3.22],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'figueiro-dos-vinhos',n:'Figueiró dos Vinhos',ll:[39.903,-8.276],grp:'Região de Leiria',m2:4.51,t:[6.19,4.55,3.90,2.91],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'leiria',n:'Leiria',ll:[39.744,-8.807],grp:'Região de Leiria',m2:8.26,t:[11.09,8.05,6.90,4.76],rs:'INE',ru:0.15,w:34.93,rg:'centro',ins:1.00,net:'local'},
+ {id:'marinha-grande',n:'Marinha Grande',ll:[39.750,-8.932],grp:'Região de Leiria',pre:'na',m2:6.44,t:[8.83,6.50,5.57,4.15],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:15.95,rg:'centro',ins:1.00,net:'local'},
+ {id:'pedrogao-grande',n:'Pedrógão Grande',ll:[39.918,-8.145],grp:'Região de Leiria',m2:5.16,t:[7.08,5.21,4.46,3.33],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.63,rg:'centro',ins:1.00,net:'local'},
+ {id:'pombal',n:'Pombal',ll:[39.916,-8.628],grp:'Região de Leiria',m2:5.75,t:[7.89,5.80,4.97,3.71],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:19.96,rg:'centro',ins:1.00,net:'local'},
+ {id:'porto-de-mos',n:'Porto de Mós',ll:[39.602,-8.818],grp:'Região de Leiria',m2:5.63,t:[7.72,5.68,4.87,3.63],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.22,rg:'centro',ins:1.00,net:'local'},
+ {id:'aguiar-da-beira',n:'Aguiar da Beira',ll:[40.817,-7.543],grp:'Viseu Dão Lafões',m2:4.10,t:[5.67,4.34,3.53,3.05],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:22.81,rg:'centro',ins:0.98,net:'local'},
+ {id:'carregal-do-sal',n:'Carregal do Sal',ll:[40.434,-7.997],grp:'Viseu Dão Lafões',m2:4.62,t:[6.39,4.89,3.98,3.43],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:35.08,rg:'centro',ins:0.98,net:'local'},
+ {id:'castro-daire',n:'Castro Daire',ll:[40.898,-7.934],grp:'Viseu Dão Lafões',m2:4.78,t:[6.62,5.06,4.12,3.55],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:9.62,rg:'centro',ins:0.98,net:'local'},
+ {id:'mangualde',n:'Mangualde',ll:[40.605,-7.762],grp:'Viseu Dão Lafões',m2:4.92,t:[6.81,5.21,4.24,3.65],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:22.66,rg:'centro',ins:0.98,net:'local'},
+ {id:'nelas',n:'Nelas',ll:[40.532,-7.852],grp:'Viseu Dão Lafões',m2:4.91,t:[6.80,5.20,4.23,3.65],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:20.90,rg:'centro',ins:0.98,net:'local'},
+ {id:'oliveira-de-frades',n:'Oliveira de Frades',ll:[40.733,-8.176],grp:'Viseu Dão Lafões',m2:4.77,t:[6.60,5.05,4.11,3.54],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:10.12,rg:'centro',ins:0.98,net:'local'},
+ {id:'penalva-do-castelo',n:'Penalva do Castelo',ll:[40.676,-7.693],grp:'Viseu Dão Lafões',m2:4.15,t:[5.74,4.39,3.58,3.08],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.82,rg:'centro',ins:0.98,net:'local'},
+ {id:'santa-comba-dao',n:'Santa Comba Dão',ll:[40.390,-8.131],grp:'Viseu Dão Lafões',m2:4.93,t:[6.82,5.22,4.25,3.66],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.92,rg:'centro',ins:0.98,net:'local'},
+ {id:'sao-pedro-do-sul',n:'São Pedro do Sul',ll:[40.760,-8.063],grp:'Viseu Dão Lafões',m2:6.18,t:[8.55,6.54,5.33,4.59],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.46,rg:'centro',ins:0.98,net:'local'},
+ {id:'satao',n:'Sátão',ll:[40.745,-7.733],grp:'Viseu Dão Lafões',m2:3.76,t:[5.20,3.98,3.24,2.79],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.67,rg:'centro',ins:0.98,net:'local'},
+ {id:'tondela',n:'Tondela',ll:[40.517,-8.083],grp:'Viseu Dão Lafões',m2:5.84,t:[8.08,6.18,5.03,4.34],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.37,rg:'centro',ins:0.98,net:'local'},
+ {id:'vila-nova-de-paiva',n:'Vila Nova de Paiva',ll:[40.849,-7.730],grp:'Viseu Dão Lafões',m2:4.21,t:[5.83,4.46,3.63,3.13],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:10.62,rg:'centro',ins:0.98,net:'local'},
+ {id:'viseu',n:'Viseu',ll:[40.657,-7.913],grp:'Viseu Dão Lafões',m2:6.83,t:[9.45,7.23,5.89,5.07],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:28.50,rg:'centro',ins:0.98,net:'local'},
+ {id:'vouzela',n:'Vouzela',ll:[40.722,-8.111],grp:'Viseu Dão Lafões',m2:6.18,t:[8.55,6.54,5.33,4.59],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.23,rg:'centro',ins:0.98,net:'local'},
+ {id:'almeida',n:'Almeida',ll:[40.726,-6.906],grp:'Beiras e Serra da Estrela',m2:2.85,t:[3.94,3.02,2.46,2.12],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:20.98,rg:'centro',ins:0.95,net:'local'},
+ {id:'belmonte',n:'Belmonte',ll:[40.359,-7.349],grp:'Beiras e Serra da Estrela',m2:3.65,t:[5.05,3.86,3.15,2.71],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:33.23,rg:'centro',ins:0.95,net:'local'},
+ {id:'celorico-da-beira',n:'Celorico da Beira',ll:[40.636,-7.392],grp:'Beiras e Serra da Estrela',m2:3.10,t:[4.29,3.28,2.67,2.30],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.97,rg:'centro',ins:0.95,net:'local'},
+ {id:'covilha',n:'Covilhã',ll:[40.281,-7.504],grp:'Beiras e Serra da Estrela',pre:'na',m2:6.23,t:[8.62,6.60,5.37,4.63],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.04,rg:'centro',ins:0.95,net:'local'},
+ {id:'figueira-de-castelo-rodrigo',n:'Figueira de Castelo Rodrigo',ll:[40.900,-6.966],grp:'Beiras e Serra da Estrela',m2:3.67,t:[5.08,3.89,3.16,2.73],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:20.54,rg:'centro',ins:0.95,net:'local'},
+ {id:'fornos-de-algodres',n:'Fornos de Algodres',ll:[40.622,-7.538],grp:'Beiras e Serra da Estrela',m2:3.67,t:[5.08,3.89,3.16,2.73],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:24.05,rg:'centro',ins:0.95,net:'local'},
+ {id:'fundao',n:'Fundão',ll:[40.139,-7.501],grp:'Beiras e Serra da Estrela',pre:'no',m2:4.86,t:[6.73,5.15,4.19,3.61],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.71,rg:'centro',ins:0.95,net:'local'},
+ {id:'gouveia',n:'Gouveia',ll:[40.494,-7.592],grp:'Beiras e Serra da Estrela',m2:3.68,t:[5.09,3.90,3.17,2.73],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.52,rg:'centro',ins:0.95,net:'local'},
+ {id:'guarda',n:'Guarda',ll:[40.537,-7.267],grp:'Beiras e Serra da Estrela',pre:'na',m2:5.26,t:[7.28,5.57,4.53,3.91],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.86,rg:'centro',ins:0.95,net:'local'},
+ {id:'manteigas',n:'Manteigas',ll:[40.402,-7.538],grp:'Beiras e Serra da Estrela',m2:3.92,t:[5.43,4.15,3.38,2.91],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.25,rg:'centro',ins:0.95,net:'local'},
+ {id:'meda',n:'Mêda',ll:[40.964,-7.262],grp:'Beiras e Serra da Estrela',pre:'na',m2:2.65,t:[3.67,2.81,2.28,1.97],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.04,rg:'centro',ins:0.95,net:'local'},
+ {id:'pinhel',n:'Pinhel',ll:[40.775,-7.064],grp:'Beiras e Serra da Estrela',m2:2.94,t:[4.07,3.11,2.53,2.18],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.51,rg:'centro',ins:0.95,net:'local'},
+ {id:'sabugal',n:'Sabugal',ll:[40.351,-7.090],grp:'Beiras e Serra da Estrela',pre:'no',m2:3.29,t:[4.55,3.48,2.84,2.44],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.42,rg:'centro',ins:0.95,net:'local'},
+ {id:'seia',n:'Seia',ll:[40.420,-7.705],grp:'Beiras e Serra da Estrela',m2:4.13,t:[5.72,4.37,3.56,3.07],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.38,rg:'centro',ins:0.95,net:'local'},
+ {id:'trancoso',n:'Trancoso',ll:[40.779,-7.349],grp:'Beiras e Serra da Estrela',m2:3.67,t:[5.08,3.89,3.16,2.73],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.42,rg:'centro',ins:0.95,net:'local'},
+ {id:'castelo-branco',n:'Castelo Branco',ll:[39.823,-7.491],grp:'Beira Baixa',m2:5.32,t:[7.36,5.63,4.59,3.95],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.54,rg:'centro',ins:0.95,net:'local'},
+ {id:'idanha-a-nova',n:'Idanha-a-Nova',ll:[39.922,-7.237],grp:'Beira Baixa',m2:3.21,t:[4.44,3.40,2.77,2.38],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:33.94,rg:'centro',ins:0.95,net:'local'},
+ {id:'oleiros',n:'Oleiros',ll:[39.919,-7.914],grp:'Beira Baixa',m2:4.06,t:[5.62,4.30,3.50,3.02],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:24.66,rg:'centro',ins:0.95,net:'local'},
+ {id:'penamacor',n:'Penamacor',ll:[40.168,-7.172],grp:'Beira Baixa',m2:4.06,t:[5.62,4.30,3.50,3.02],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:28.27,rg:'centro',ins:0.95,net:'local'},
+ {id:'proenca-a-nova',n:'Proença-a-Nova',ll:[39.751,-7.925],grp:'Beira Baixa',m2:4.06,t:[5.62,4.30,3.50,3.02],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.10,rg:'centro',ins:0.95,net:'local'},
+ {id:'vila-velha-de-rodao',n:'Vila Velha de Ródão',ll:[39.656,-7.676],grp:'Beira Baixa',m2:3.98,t:[5.51,4.21,3.43,2.96],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.74,rg:'centro',ins:0.95,net:'local'},
+ {id:'alcobaca',n:'Alcobaça',ll:[39.552,-8.977],grp:'Oeste',m2:7.00,t:[8.29,7.29,6.17,5.06],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:32.95,rg:'centro',ins:1.02,net:'local'},
+ {id:'alenquer',n:'Alenquer',ll:[39.053,-9.009],grp:'Oeste',m2:8.79,t:[10.42,9.15,7.75,6.35],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:44.98,rg:'centro',ins:1.02,net:'local'},
+ {id:'arruda-dos-vinhos',n:'Arruda dos Vinhos',ll:[38.984,-9.078],grp:'Oeste',m2:7.87,t:[9.32,8.19,6.93,5.69],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.35,rg:'centro',ins:1.02,net:'local'},
+ {id:'bombarral',n:'Bombarral',ll:[39.268,-9.155],grp:'Oeste',pre:'no',m2:6.91,t:[8.19,7.19,6.09,4.99],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:18.19,rg:'centro',ins:1.02,net:'local'},
+ {id:'cadaval',n:'Cadaval',ll:[39.243,-9.103],grp:'Oeste',pre:'no',m2:6.26,t:[7.42,6.52,5.52,4.52],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:29.79,rg:'centro',ins:1.02,net:'local'},
+ {id:'caldas-da-rainha',n:'Caldas da Rainha',ll:[39.403,-9.136],grp:'Oeste',m2:8.42,t:[9.98,8.76,7.42,6.09],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.93,rg:'centro',ins:1.02,net:'local'},
+ {id:'lourinha',n:'Lourinhã',ll:[39.242,-9.312],grp:'Oeste',m2:7.39,t:[8.76,7.69,6.51,5.34],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.78,rg:'centro',ins:1.02,net:'local'},
+ {id:'nazare',n:'Nazaré',ll:[39.602,-9.070],grp:'Oeste',pre:'na',m2:9.05,t:[10.72,9.42,7.97,6.54],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:35.88,rg:'centro',ins:1.02,net:'local'},
+ {id:'obidos',n:'Óbidos',ll:[39.360,-9.157],grp:'Oeste',m2:8.67,t:[10.27,9.02,7.64,6.27],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.20,rg:'centro',ins:1.02,net:'local'},
+ {id:'peniche',n:'Peniche',ll:[39.356,-9.380],grp:'Oeste',m2:7.96,t:[9.43,8.28,7.01,5.75],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:41.28,rg:'centro',ins:1.02,net:'local'},
+ {id:'sobral-de-monte-agraco',n:'Sobral de Monte Agraço',ll:[39.019,-9.151],grp:'Oeste',m2:7.10,t:[8.41,7.39,6.26,5.13],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.12,ws:'ERSAR, parte estimada',rg:'centro',ins:1.02,net:'local'},
+ {id:'torres-vedras',n:'Torres Vedras',ll:[39.091,-9.259],grp:'Oeste',m2:8.89,t:[10.53,9.25,7.83,6.42],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.82,rg:'centro',ins:1.02,net:'local'},
+ {id:'abrantes',n:'Abrantes',ll:[39.463,-8.198],grp:'Médio Tejo',m2:5.91,t:[8.46,6.17,5.59,3.97],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.61,rg:'centro',ins:1.00,net:'local'},
+ {id:'alcanena',n:'Alcanena',ll:[39.459,-8.669],grp:'Médio Tejo',m2:5.00,t:[7.16,5.22,4.73,3.36],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.61,ws:'ERSAR, parte estimada',rg:'centro',ins:1.00,net:'local'},
+ {id:'constancia',n:'Constância',ll:[39.476,-8.336],grp:'Médio Tejo',m2:5.74,t:[8.21,6.00,5.43,3.85],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:33.19,ws:'ERSAR, parte estimada',rg:'centro',ins:1.00,net:'local'},
+ {id:'entroncamento',n:'Entroncamento',ll:[39.465,-8.468],grp:'Médio Tejo',pre:'no',m2:7.28,t:[10.42,7.60,6.88,4.89],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:28.71,rg:'centro',ins:1.00,net:'local'},
+ {id:'ferreira-do-zezere',n:'Ferreira do Zêzere',ll:[39.695,-8.290],grp:'Médio Tejo',m2:5.22,t:[7.47,5.45,4.93,3.50],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.15,rg:'centro',ins:1.00,net:'local'},
+ {id:'macao',n:'Mação',ll:[39.553,-7.998],grp:'Médio Tejo',m2:3.56,t:[5.09,3.72,3.36,2.39],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.15,rg:'centro',ins:1.00,net:'local'},
+ {id:'ourem',n:'Ourém',ll:[39.655,-8.578],grp:'Médio Tejo',m2:6.90,t:[9.87,7.21,6.52,4.63],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:39.11,rg:'centro',ins:1.00,net:'local'},
+ {id:'sardoal',n:'Sardoal',ll:[39.535,-8.162],grp:'Médio Tejo',pre:'no',m2:5.74,t:[8.21,6.00,5.43,3.85],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:37.15,rg:'centro',ins:1.00,net:'local'},
+ {id:'serta',n:'Sertã',ll:[39.802,-8.100],grp:'Médio Tejo',pre:'na',m2:4.50,t:[6.44,4.70,4.25,3.02],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.41,rg:'centro',ins:1.00,net:'local'},
+ {id:'tomar',n:'Tomar',ll:[39.601,-8.410],grp:'Médio Tejo',m2:7.22,t:[10.33,7.54,6.82,4.85],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.15,rg:'centro',ins:1.00,net:'local'},
+ {id:'torres-novas',n:'Torres Novas',ll:[39.481,-8.540],grp:'Médio Tejo',m2:6.66,t:[9.53,6.96,6.29,4.47],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.05,rg:'centro',ins:1.00,net:'local'},
+ {id:'vila-de-rei',n:'Vila de Rei',ll:[39.676,-8.146],grp:'Médio Tejo',m2:4.39,t:[6.28,4.59,4.15,2.95],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:20.02,rg:'centro',ins:1.00,net:'local'},
+ {id:'vila-nova-da-barquinha',n:'Vila Nova da Barquinha',ll:[39.460,-8.433],grp:'Médio Tejo',m2:5.57,t:[7.97,5.82,5.26,3.74],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.15,rg:'centro',ins:1.00,net:'local'},
+ {id:'almeirim',n:'Almeirim',ll:[39.209,-8.627],grp:'Lezíria do Tejo',m2:6.99,t:[8.49,7.49,6.21,4.70],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.77,ws:'ERSAR, parte estimada',rg:'centro',ins:1.00,net:'local'},
+ {id:'alpiarca',n:'Alpiarça',ll:[39.259,-8.583],grp:'Lezíria do Tejo',m2:5.21,t:[6.33,5.59,4.63,3.51],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.77,ws:'ERSAR, parte estimada',rg:'centro',ins:1.00,net:'local'},
+ {id:'azambuja',n:'Azambuja',ll:[39.070,-8.868],grp:'Lezíria do Tejo',pre:'na',m2:7.92,t:[9.62,8.49,7.04,5.33],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:39.56,rg:'centro',ins:1.00,net:'local'},
+ {id:'benavente',n:'Benavente',ll:[38.982,-8.808],grp:'Lezíria do Tejo',m2:8.05,t:[9.78,8.63,7.15,5.42],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.17,rg:'centro',ins:1.00,net:'local'},
+ {id:'cartaxo',n:'Cartaxo',ll:[39.161,-8.789],grp:'Lezíria do Tejo',pre:'no',m2:6.45,t:[7.83,6.91,5.73,4.34],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.19,rg:'centro',ins:1.00,net:'local'},
+ {id:'chamusca',n:'Chamusca',ll:[39.356,-8.482],grp:'Lezíria do Tejo',pre:'na',m2:4.03,t:[4.90,4.32,3.58,2.71],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.62,rg:'centro',ins:1.00,net:'local'},
+ {id:'coruche',n:'Coruche',ll:[38.959,-8.527],grp:'Lezíria do Tejo',m2:6.67,t:[8.10,7.15,5.93,4.49],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.77,ws:'ERSAR, parte estimada',rg:'centro',ins:1.00,net:'local'},
+ {id:'golega',n:'Golegã',ll:[39.402,-8.486],grp:'Lezíria do Tejo',pre:'na',m2:5.02,t:[6.10,5.38,4.46,3.38],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:24.65,rg:'centro',ins:1.00,net:'local'},
+ {id:'rio-maior',n:'Rio Maior',ll:[39.336,-8.936],grp:'Lezíria do Tejo',m2:5.90,t:[7.17,6.32,5.24,3.97],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.30,rg:'centro',ins:1.00,net:'local'},
+ {id:'salvaterra-de-magos',n:'Salvaterra de Magos',ll:[39.027,-8.793],grp:'Lezíria do Tejo',m2:5.98,t:[7.26,6.41,5.31,4.02],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.71,rg:'centro',ins:1.00,net:'local'},
+ {id:'santarem',n:'Santarém',ll:[39.236,-8.686],grp:'Lezíria do Tejo',m2:7.71,t:[9.37,8.27,6.85,5.19],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:30.21,rg:'centro',ins:1.00,net:'local'},
+ {id:'amadora',grp:'Área Metropolitana de Lisboa',n:'Amadora',ll:[38.756,-9.235],pre:'na',m2:14.03,t:[16.67,13.21,11.31,12.24],w:33.56,ins:1.05,rg:'aml',net:'aml'},
+ {id:'odivelas',grp:'Área Metropolitana de Lisboa',n:'Odivelas',ll:[38.792,-9.183],m2:13.17,t:[13.93,13.23,12.93,12.35],w:43.72,ins:1.05,rg:'aml',net:'aml'},
+ {id:'mafra',grp:'Área Metropolitana de Lisboa',n:'Mafra',ll:[38.937,-9.327],m2:10.97,t:[13.21,10.42,10.14,9.69],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:41.59,ins:1.05,rg:'aml',net:'aml'},
+ {id:'vila-franca-de-xira',grp:'Área Metropolitana de Lisboa',n:'Vila Franca de Xira',ll:[38.955,-8.990],m2:11.39,t:[13.27,11.63,10.25,9.79],w:33.02,ins:1.05,rg:'aml',net:'aml'},
+ {id:'seixal',grp:'Península de Setúbal',n:'Seixal',ll:[38.640,-9.100],pre:'no',m2:11.76,t:[15.62,11.55,10.32,8.89],w:34.04,ins:0.99,rg:'aml',net:'aml'},
+ {id:'barreiro',grp:'Península de Setúbal',n:'Barreiro',ll:[38.663,-9.070],pre:'no',m2:11.72,t:[15.04,11.50,10.73,9.25],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:46.15,ins:0.99,rg:'aml',net:'aml'},
+ {id:'moita',grp:'Península de Setúbal',n:'Moita',ll:[38.650,-8.990],pre:'na',m2:10.46,t:[13.43,10.26,9.58,8.25],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.63,ins:0.99,rg:'aml',net:'aml'},
+ {id:'montijo',grp:'Península de Setúbal',n:'Montijo',ll:[38.706,-8.973],pre:'no',m2:10.19,t:[13.08,9.99,9.33,8.04],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:33.73,ws:'ERSAR, parte estimada',ins:0.99,rg:'aml',net:'aml'},
+ {id:'alcochete',grp:'Península de Setúbal',n:'Alcochete',ll:[38.755,-8.960],m2:10.68,t:[13.71,10.48,9.78,8.43],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.85,ins:0.99,rg:'aml',net:'aml'},
+ {id:'palmela',grp:'Península de Setúbal',n:'Palmela',ll:[38.569,-8.900],m2:9.94,t:[12.76,9.75,9.10,7.84],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.50,ins:0.99,rg:'aml',net:'aml'},
+ {id:'sesimbra',grp:'Península de Setúbal',n:'Sesimbra',ll:[38.444,-9.100],m2:10.19,t:[13.08,9.99,9.33,8.04],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:35.69,ins:0.99,rg:'aml',net:'aml'},
+ {id:'setubal',grp:'Península de Setúbal',n:'Setúbal',ll:[38.524,-8.890],m2:11.69,t:[13.79,11.71,11.11,8.93],w:31.47,ins:0.99,rg:'aml',net:'aml'},
+ {id:'alcacer-do-sal',n:'Alcácer do Sal',ll:[38.372,-8.513],grp:'Alentejo Litoral',m2:7.81,t:[7.94,8.33,6.65,7.25],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:19.76,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'grandola',n:'Grândola',ll:[38.177,-8.567],grp:'Alentejo Litoral',m2:11.13,t:[11.31,11.88,9.48,10.33],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.58,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'odemira',n:'Odemira',ll:[37.597,-8.640],grp:'Alentejo Litoral',m2:6.84,t:[6.95,7.30,5.83,6.35],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.01,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'santiago-do-cacem',n:'Santiago do Cacém',ll:[38.016,-8.694],grp:'Alentejo Litoral',m2:9.89,t:[10.05,10.55,8.42,9.18],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.51,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'sines',n:'Sines',ll:[37.956,-8.870],grp:'Alentejo Litoral',m2:15.07,t:[15.32,16.08,12.83,13.98],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:19.30,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'alter-do-chao',n:'Alter do Chão',ll:[39.199,-7.660],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:42.46,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'arronches',n:'Arronches',ll:[39.123,-7.286],grp:'Alto Alentejo',m2:3.54,t:[5.56,3.63,3.45,1.85],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.16,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'avis',n:'Avis',ll:[39.056,-7.891],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.36,ws:'ERSAR, parte estimada',rg:'alentejo',ins:0.95,net:'local'},
+ {id:'campo-maior',n:'Campo Maior',ll:[39.016,-7.066],grp:'Alto Alentejo',m2:3.27,t:[5.14,3.36,3.18,1.71],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.53,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'castelo-de-vide',n:'Castelo de Vide',ll:[39.416,-7.456],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:29.03,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'crato',n:'Crato',ll:[39.287,-7.645],grp:'Alto Alentejo',pre:'no',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:35.98,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'elvas',n:'Elvas',ll:[38.881,-7.163],grp:'Alto Alentejo',m2:4.93,t:[7.75,5.06,4.80,2.57],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.18,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'fronteira',n:'Fronteira',ll:[39.056,-7.648],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:36.17,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'gaviao',n:'Gavião',ll:[39.464,-7.932],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:33.23,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'marvao',n:'Marvão',ll:[39.395,-7.377],grp:'Alto Alentejo',m2:2.92,t:[4.59,3.00,2.84,1.52],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.13,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'monforte',n:'Monforte',ll:[39.053,-7.441],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:30.30,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'nisa',n:'Nisa',ll:[39.518,-7.649],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:29.57,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'ponte-de-sor',n:'Ponte de Sor',ll:[39.249,-8.010],grp:'Alto Alentejo',m2:5.22,t:[8.20,5.36,5.08,2.72],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.60,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'portalegre',n:'Portalegre',ll:[39.293,-7.431],grp:'Alto Alentejo',m2:4.96,t:[7.80,5.09,4.83,2.59],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.02,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'sousel',n:'Sousel',ll:[38.952,-7.676],grp:'Alto Alentejo',m2:3.81,t:[5.99,3.91,3.71,1.99],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:38.61,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'alandroal',n:'Alandroal',ll:[38.703,-7.405],grp:'Alentejo Central',pre:'no',m2:4.78,t:[5.71,5.53,4.76,2.34],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:26.86,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'arraiolos',n:'Arraiolos',ll:[38.723,-7.985],grp:'Alentejo Central',m2:5.09,t:[6.08,5.88,5.07,2.49],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:33.17,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'borba',n:'Borba',ll:[38.806,-7.454],grp:'Alentejo Central',m2:3.03,t:[3.62,3.50,3.02,1.48],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.48,ws:'ERSAR, parte estimada',rg:'alentejo',ins:0.95,net:'local'},
+ {id:'estremoz',n:'Estremoz',ll:[38.844,-7.586],grp:'Alentejo Central',m2:4.78,t:[5.71,5.53,4.76,2.34],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.72,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'evora',n:'Évora',ll:[38.571,-7.909],grp:'Alentejo Central',m2:8.72,t:[10.41,10.08,8.68,4.27],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.53,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'montemor-o-novo',n:'Montemor-o-Novo',ll:[38.648,-8.216],grp:'Alentejo Central',m2:5.65,t:[6.75,6.53,5.62,2.77],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.48,ws:'ERSAR, parte estimada',rg:'alentejo',ins:0.95,net:'local'},
+ {id:'mora',n:'Mora',ll:[38.944,-8.163],grp:'Alentejo Central',m2:4.17,t:[4.98,4.82,4.15,2.04],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:20.00,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'mourao',n:'Mourão',ll:[38.384,-7.343],grp:'Alentejo Central',m2:4.78,t:[5.71,5.53,4.76,2.34],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:14.01,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'portel',n:'Portel',ll:[38.307,-7.700],grp:'Alentejo Central',m2:4.78,t:[5.71,5.53,4.76,2.34],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:27.23,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'redondo',n:'Redondo',ll:[38.647,-7.546],grp:'Alentejo Central',pre:'no',m2:4.28,t:[5.11,4.95,4.26,2.09],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.36,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'reguengos-de-monsaraz',n:'Reguengos de Monsaraz',ll:[38.426,-7.534],grp:'Alentejo Central',m2:5.21,t:[6.22,6.02,5.19,2.55],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.63,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'vendas-novas',n:'Vendas Novas',ll:[38.677,-8.457],grp:'Alentejo Central',m2:7.07,t:[8.44,8.17,7.04,3.46],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:17.41,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'viana-do-alentejo',n:'Viana do Alentejo',ll:[38.335,-8.000],grp:'Alentejo Central',m2:3.76,t:[4.49,4.35,3.74,1.84],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:29.38,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'vila-vicosa',n:'Vila Viçosa',ll:[38.776,-7.418],grp:'Alentejo Central',m2:4.44,t:[5.30,5.13,4.42,2.17],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:23.44,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'aljustrel',n:'Aljustrel',ll:[37.877,-8.165],grp:'Baixo Alentejo',m2:6.94,t:[9.75,6.77,6.78,3.98],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:17.74,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'almodovar',n:'Almodôvar',ll:[37.511,-8.059],grp:'Baixo Alentejo',m2:5.27,t:[7.40,5.14,5.15,3.03],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:15.92,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'alvito',n:'Alvito',ll:[38.256,-7.993],grp:'Baixo Alentejo',m2:5.00,t:[7.02,4.88,4.89,2.87],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:33.02,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'barrancos',n:'Barrancos',ll:[38.133,-6.976],grp:'Baixo Alentejo',m2:5.00,t:[7.02,4.88,4.89,2.87],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:18.52,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'beja',n:'Beja',ll:[38.015,-7.863],grp:'Baixo Alentejo',m2:6.80,t:[9.55,6.63,6.65,3.90],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.78,ws:'ERSAR, parte estimada',rg:'alentejo',ins:0.95,net:'local'},
+ {id:'castro-verde',n:'Castro Verde',ll:[37.698,-8.086],grp:'Baixo Alentejo',m2:5.63,t:[7.91,5.49,5.50,3.23],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:19.10,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'cuba',n:'Cuba',ll:[38.166,-7.892],grp:'Baixo Alentejo',m2:3.84,t:[5.39,3.75,3.75,2.20],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:28.01,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'ferreira-do-alentejo',n:'Ferreira do Alentejo',ll:[38.058,-8.116],grp:'Baixo Alentejo',m2:5.00,t:[7.02,4.88,4.89,2.87],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.98,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'mertola',n:'Mértola',ll:[37.640,-7.661],grp:'Baixo Alentejo',m2:5.00,t:[7.02,4.88,4.89,2.87],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:20.26,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'moura',n:'Moura',ll:[38.140,-7.449],grp:'Baixo Alentejo',m2:4.82,t:[6.77,4.70,4.71,2.77],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.56,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'ourique',n:'Ourique',ll:[37.652,-8.226],grp:'Baixo Alentejo',m2:5.00,t:[7.02,4.88,4.89,2.87],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:22.19,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'serpa',n:'Serpa',ll:[37.944,-7.598],grp:'Baixo Alentejo',m2:4.35,t:[6.11,4.24,4.25,2.50],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.50,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'vidigueira',n:'Vidigueira',ll:[38.209,-7.799],grp:'Baixo Alentejo',pre:'na',m2:4.00,t:[5.62,3.90,3.91,2.30],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:31.89,rg:'alentejo',ins:0.95,net:'local'},
+ {id:'albufeira',n:'Albufeira',ll:[37.089,-8.250],grp:'Algarve',m2:12.22,t:[14.46,11.82,10.73,7.41],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:24.27,rg:'algarve',ins:0.95,net:'local'},
+ {id:'alcoutim',n:'Alcoutim',ll:[37.471,-7.471],grp:'Algarve',m2:9.93,t:[11.75,9.60,8.72,6.02],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:29.57,rg:'algarve',ins:0.95,net:'local'},
+ {id:'aljezur',n:'Aljezur',ll:[37.318,-8.803],grp:'Algarve',m2:8.99,t:[10.64,8.69,7.89,5.45],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:15.10,rg:'algarve',ins:0.95,net:'local'},
+ {id:'castro-marim',n:'Castro Marim',ll:[37.218,-7.443],grp:'Algarve',m2:9.18,t:[10.86,8.88,8.06,5.57],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:27.12,rg:'algarve',ins:0.95,net:'local'},
+ {id:'faro',n:'Faro',ll:[37.019,-7.930],grp:'Algarve',m2:10.29,t:[12.18,9.95,9.03,6.24],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:40.67,rg:'algarve',ins:0.95,net:'local'},
+ {id:'lagoa',n:'Lagoa',ll:[37.135,-8.453],grp:'Algarve',m2:9.93,t:[11.75,9.60,8.72,6.02],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:25.82,rg:'algarve',ins:0.95,net:'local'},
+ {id:'lagos',n:'Lagos',ll:[37.102,-8.674],grp:'Algarve',m2:12.77,t:[15.11,12.35,11.21,7.74],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.95,rg:'algarve',ins:0.95,net:'local'},
+ {id:'loule',n:'Loulé',ll:[37.138,-8.020],grp:'Algarve',m2:12.33,t:[14.59,11.92,10.83,7.48],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.33,rg:'algarve',ins:0.95,net:'local'},
+ {id:'monchique',n:'Monchique',ll:[37.317,-8.555],grp:'Algarve',m2:7.41,t:[8.77,7.17,6.51,4.49],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.32,rg:'algarve',ins:0.95,net:'local'},
+ {id:'olhao',n:'Olhão',ll:[37.027,-7.841],grp:'Algarve',m2:8.75,t:[10.35,8.46,7.68,5.31],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:40.51,rg:'algarve',ins:0.95,net:'local'},
+ {id:'portimao',n:'Portimão',ll:[37.137,-8.537],grp:'Algarve',m2:11.70,t:[13.85,11.32,10.27,7.09],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:37.87,rg:'algarve',ins:0.95,net:'local'},
+ {id:'sao-bras-de-alportel',n:'São Brás de Alportel',ll:[37.152,-7.888],grp:'Algarve',m2:6.93,t:[8.20,6.70,6.08,4.20],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:36.59,rg:'algarve',ins:0.95,net:'local'},
+ {id:'silves',n:'Silves',ll:[37.189,-8.438],grp:'Algarve',m2:10.19,t:[12.06,9.86,8.95,6.18],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:26.92,rg:'algarve',ins:0.95,net:'local'},
+ {id:'tavira',n:'Tavira',ll:[37.127,-7.649],grp:'Algarve',m2:11.46,t:[13.56,11.08,10.06,6.95],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:42.55,rg:'algarve',ins:0.95,net:'local'},
+ {id:'vila-do-bispo',n:'Vila do Bispo',ll:[37.083,-8.912],grp:'Algarve',m2:9.36,t:[11.08,9.05,8.22,5.68],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:21.06,rg:'algarve',ins:0.95,net:'local'},
+ {id:'vila-real-de-santo-antonio',n:'Vila Real de Santo António',ll:[37.195,-7.415],grp:'Algarve',m2:9.92,t:[11.74,9.59,8.71,6.02],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:47.39,rg:'algarve',ins:0.95,net:'local'},
+ {id:'vila-do-porto',ll:[36.944,-25.145],n:'Vila do Porto',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'lagoa-acores',ll:[37.745,-25.572],n:'Lagoa (Açores)',grp:'Região Autónoma dos Açores',m2:6.88,t:[8.04,7.16,6.14,4.70],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'nordeste',ll:[37.83,-25.147],n:'Nordeste',pre:'no',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'ponta-delgada',ll:[37.741,-25.668],n:'Ponta Delgada',grp:'Região Autónoma dos Açores',m2:8.00,t:[9.35,8.32,7.14,5.46],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'povoacao',ll:[37.749,-25.247],n:'Povoação',pre:'na',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'ribeira-grande',ll:[37.822,-25.52],n:'Ribeira Grande',pre:'na',grp:'Região Autónoma dos Açores',m2:5.69,t:[6.65,5.92,5.08,3.89],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'vila-franca-do-campo',ll:[37.716,-25.433],n:'Vila Franca do Campo',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'angra-do-heroismo',ll:[38.655,-27.218],n:'Angra do Heroísmo',grp:'Região Autónoma dos Açores',m2:5.95,t:[6.95,6.19,5.31,4.06],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'praia-da-vitoria',ll:[38.733,-27.066],n:'Praia da Vitória',pre:'na',grp:'Região Autónoma dos Açores',m2:6.52,t:[7.62,6.78,5.82,4.45],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'santa-cruz-da-graciosa',ll:[39.086,-28.007],n:'Santa Cruz da Graciosa',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'calheta-sao-jorge',ll:[38.6,-28.016],n:'Calheta (São Jorge)',pre:'na',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'velas',ll:[38.682,-28.208],n:'Velas',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'lajes-do-pico',ll:[38.396,-28.255],n:'Lajes do Pico',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'madalena',ll:[38.536,-28.527],n:'Madalena',pre:'na',grp:'Região Autónoma dos Açores',m2:4.99,t:[5.83,5.19,4.46,3.41],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'sao-roque-do-pico',ll:[38.52,-28.317],n:'São Roque do Pico',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'horta',ll:[38.535,-28.629],n:'Horta',pre:'na',grp:'Região Autónoma dos Açores',m2:4.41,t:[5.15,4.59,3.94,3.01],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'lajes-das-flores',ll:[39.378,-31.175],n:'Lajes das Flores',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'santa-cruz-das-flores',ll:[39.453,-31.127],n:'Santa Cruz das Flores',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'corvo',ll:[39.672,-31.113],n:'Corvo',pre:'no',grp:'Região Autónoma dos Açores',m2:6.13,t:[7.16,6.38,5.47,4.19],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'acores',ins:0.88,net:'ilha',isl:'acores'},
+ {id:'calheta-madeira',ll:[32.719,-17.177],n:'Calheta (Madeira)',pre:'na',grp:'Região Autónoma da Madeira',m2:6.08,t:[7.05,6.05,5.40,4.13],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'camara-de-lobos',ll:[32.65,-16.977],n:'Câmara de Lobos',grp:'Região Autónoma da Madeira',m2:7.96,t:[9.22,7.92,7.08,5.41],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'funchal',ll:[32.65,-16.908],n:'Funchal',pre:'no',grp:'Região Autónoma da Madeira',m2:14.49,t:[16.50,14.66,13.30,10.17],rs:'INE',ru:0.15,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'machico',ll:[32.717,-16.767],n:'Machico',grp:'Região Autónoma da Madeira',m2:7.08,t:[8.20,7.05,6.29,4.81],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'ponta-do-sol',ll:[32.68,-17.1],n:'Ponta do Sol',pre:'na',grp:'Região Autónoma da Madeira',m2:7.96,t:[9.22,7.92,7.08,5.41],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'porto-moniz',ll:[32.866,-17.168],n:'Porto Moniz',pre:'no',grp:'Região Autónoma da Madeira',m2:7.96,t:[9.22,7.92,7.08,5.41],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'ribeira-brava',ll:[32.674,-17.064],n:'Ribeira Brava',pre:'na',grp:'Região Autónoma da Madeira',m2:7.96,t:[9.22,7.92,7.08,5.41],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'santa-cruz-madeira',ll:[32.688,-16.792],n:'Santa Cruz (Madeira)',grp:'Região Autónoma da Madeira',m2:11.46,t:[13.28,11.41,10.19,7.79],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'santana',ll:[32.805,-16.882],n:'Santana',grp:'Região Autónoma da Madeira',m2:7.96,t:[9.22,7.92,7.08,5.41],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'sao-vicente',ll:[32.797,-17.044],n:'São Vicente',grp:'Região Autónoma da Madeira',m2:7.96,t:[9.22,7.92,7.08,5.41],rs:'INE (concelhos vizinhos), estimado',ru:0.30,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'},
+ {id:'porto-santo',ll:[33.07,-16.34],n:'Porto Santo',pre:'no',grp:'Região Autónoma da Madeira',m2:8.73,t:[10.12,8.69,7.76,5.94],rs:'INE (12 meses), tipologia estimada',ru:0.20,w:34.65,ws:'estimativa (média do continente)',rg:'madeira',ins:0.88,net:'ilha',isl:'madeira'}
+];
+const TYP=[['T0',40],['T1',55],['T2',75],['T3',95],['T4',120],['T5',145]];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const FUEL=[
+ {n:'Gasolina',p:1.845,u:'L',c:6.5,fix:87},
+ {n:'Gasóleo',p:1.980,u:'L',c:5.5,fix:87},
+ {n:'GPL',p:1.036,u:'L',c:8.0,fix:87},
+ {n:'Elétrico',p:0.20,u:'kWh',c:16,fix:60}
+];
+const DAYS=30;
+const ELEC=[26,37.77,67.75,97.73],GASN=[14,17.38,24.96,32.53];
+const tbl=(T,n,step)=>n<=4?T[Math.max(1,n)-1]:T[3]+step*(n-4);
+const IDEF={aml:{food:3000,rest:2226,fun:898},norte:{food:3206,rest:2041,fun:861},centro:{food:3018,rest:1880,fun:643},alentejo:{food:3206,rest:1876,fun:680},algarve:{food:3473,rest:2499,fun:758},acores:{food:2556,rest:998,fun:534},madeira:{food:2612,rest:2008,fun:652}};
+const AEH=1.64,INF_F=1.15,INF_S=1.12,REF=1250;
+const perAE=(rg,key,infl)=>IDEF[rg][key]/AEH/12*infl;
+const waterOf=(c,p)=>c.w*(0.45+0.55*Math.min(20,Math.max(3,3.3*p))/10);
+const TI=[0,0,1,2,3,3];
+function rentOf(c){return c.t[TI[S.typ]??0]*S.area}
+const pm2=c=>rentOf(c)/S.area;
+const ISLF={madeira:[-0.137,-0.132,0,0],acores:[-0.20,-0.30,0,0]};
+const fuelP=c=>FUEL[S.fuel].p+(c&&c.isl?ISLF[c.isl][S.fuel]:0);
+const carFuel=c=>S.km*DAYS/100*S.cons*fuelP(c);
+const INS=344/12;
+const carFix=(c)=>FUEL[S.fuel].fix+INS*(c?c.ins:1.05);
+const PFV={n:'Passe Ferroviário Verde',p:20,d:'Só comboios da CP, em todo o país: urbanos, regionais e Intercidades em 2.ª classe (com reserva). Não inclui metro, autocarros nem Alfa Pendular.'};
+const CARRO={n:'Carro',car:1,d:'Combustível calculado a partir dos teus km por dia, mais seguro, IUC, manutenção e estacionamento. Sem prestação do carro. Indica quantos carros tem a casa.'};
+const NET={
+ aml:[{n:'Navegante municipal',p:30,fam:1,d:'Metro, autocarros e comboios dentro do concelho.'},{n:'Navegante metropolitano',p:40,fam:1,d:'Todos os transportes públicos dos 18 concelhos da Área Metropolitana de Lisboa.'},PFV,CARRO],
+ amp:[{n:'Andante municipal',p:30,fam:1,d:'Metro do Porto, autocarros STCP e comboios dentro do concelho.'},{n:'Andante metropolitano',p:40,fam:1,d:'Todos os transportes públicos da Área Metropolitana do Porto.'},PFV,CARRO],
+ ilha:[{n:'Passe de autocarro local',p:30,d:'Estimativa: a rede e o preço do passe variam de ilha para ilha; confirma na câmara municipal ou na operadora local. Nas ilhas não há comboio.'},CARRO],
+ local:[{n:'Passe de autocarro local',p:30,d:'Estimativa: a rede e o preço do passe variam de concelho para concelho; confirma na câmara municipal ou na operadora local.'},PFV,CARRO],
+ braga:[{n:'TUB 1 zona',p:12,d:'Autocarros TUB na zona central de Braga (preço para residentes).'},{n:'TUB 2 zonas',p:24,d:'Autocarros TUB em todo o concelho (preço para residentes).'},{...PFV,d:PFV.d+' Útil para quem trabalha no Porto ou noutra cidade.'},CARRO]
+};
+let S={a:'lisboa',b:'porto',typ:1,area:55,ppl:1,kids:0,gas:0,inc:2000,ten:0,rent:0,loan:0,tc:{},fuel:0,km:30,cons:6.5};
+try{Object.assign(S,JSON.parse(localStorage.getItem('cdv')||'{}'))}catch(e){}
+delete S.sty;delete S.trn;delete S.tr;if(typeof S.tc!=='object'||!S.tc)S.tc={};if(!(S.inc>=0))S.inc=2000;if(!(S.kids>=0&&S.kids<=4))S.kids=0;if(S.gas!==0&&S.gas!==1)S.gas=0;if(![0,1,2].includes(S.ten))S.ten=0;if(!TYP[S.typ]){const ti=TYP.findIndex(t=>t[1]===S.area);S.typ=ti>=0?ti:1}if(!(S.rent>=0))S.rent=0;if(!(S.loan>=0))S.loan=0;if(!(S.fuel>=0&&S.fuel<4))S.fuel=0;if(!(S.km>=0))S.km=30;if(!(S.cons>0))S.cons=FUEL[S.fuel].c;
+
+const $=id=>document.getElementById(id);
+const em=c=>(c.pre||'em')+' '+c.n;
+const face=c=>({no:'ao',na:'à'}[c.pre]||'a')+' '+c.n;
+const eur=v=>Math.round(v).toLocaleString('pt-PT')+' €';
+
+const GRP=['Alto Minho','Cávado','Ave','Área Metropolitana do Porto','Tâmega e Sousa','Alto Tâmega e Barroso','Douro','Terras de Trás-os-Montes','Região de Aveiro','Região de Coimbra','Viseu Dão Lafões','Beiras e Serra da Estrela','Região de Leiria','Beira Baixa','Oeste','Médio Tejo','Lezíria do Tejo','Área Metropolitana de Lisboa','Península de Setúbal','Alentejo Litoral','Alto Alentejo','Alentejo Central','Baixo Alentejo','Algarve','Região Autónoma dos Açores','Região Autónoma da Madeira'];
+const opts=GRP.map(g=>`<optgroup label="${g}">${C.filter(c=>c.grp===g).sort((x,y)=>x.n.localeCompare(y.n,'pt')).map(c=>`<option value="${c.id}">${c.n}</option>`).join('')}</optgroup>`).join('');
+$('cityA').innerHTML=opts;
+$('cityB').innerHTML='<option value="">Nenhuma</option>'+opts;
+
+function seg(el,items,key){
+ $(el).innerHTML=items.map((it,i)=>`<button type="button" data-i="${i}">${it[0]}</button>`).join('');
+ $(el).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=+b.dataset.i;if(key==='typ')S.area=TYP[S.typ][1];draw()});
+}
+seg('typ',TYP,'typ');
+seg('ppl',[['1'],['2'],['3'],['4']],'ppl');
+seg('kids',[['0'],['1'],['2'],['3'],['4']],'kids');
+seg('gas',[['Sim'],['Não, tudo elétrico']],'gas');
+seg('ten',[['Arrendada'],['Própria'],['Com crédito']],'ten');
+$('hv').addEventListener('input',e=>{const v=+e.target.value;if(e.target.value===''||v>=0){if(S.ten===2)S.loan=Math.round(v)||0;else S.rent=Math.round(v)||0;draw(true)}});
+$('fuel').innerHTML=FUEL.map((f,i)=>`<button type="button" data-i="${i}">${f.n}</button>`).join('');
+$('fuel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fuel=+b.dataset.i;S.cons=FUEL[S.fuel].c;draw()});
+$('km').addEventListener('input',e=>{const v=+e.target.value;if(e.target.value!==''&&v>=0){S.km=v;draw(true)}});
+$('km').addEventListener('change',e=>{S.km=clamp(+e.target.value||0,0,500);draw()});
+$('cons').addEventListener('input',e=>{const v=+e.target.value;if(v>0){S.cons=v;draw(true)}});
+$('cons').addEventListener('change',e=>{S.cons=clamp(+e.target.value||FUEL[S.fuel].c,1,40);draw()});
+['trnA','trnB'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const c=C.find(x=>x.id===b.dataset.c),t=tc(c).slice();const i=+b.dataset.i;t[i]=clamp(t[i]+(+b.dataset.d),0,S.ppl+1);S.tc[c.id]=t;draw()}));
+$('area').addEventListener('input',e=>{const v=+e.target.value;if(v>=15&&v<=500){S.area=Math.round(v);draw(true)}});
+$('area').addEventListener('change',e=>{S.area=Math.min(500,Math.max(15,Math.round(+e.target.value||S.area)));draw()});
+$('inc').addEventListener('input',e=>{const v=+e.target.value;if(e.target.value!==''&&v>=0){S.inc=Math.round(v);draw(true)}});
+$('inc').addEventListener('change',e=>{S.inc=clamp(Math.round(+e.target.value||0),0,50000);draw()});
+const DIST=[['Aveiro','M114 315L119 293L117 291L130 243L134 219L140 217L142 220L147 219L148 217L152 214L153 219L156 220L157 220L157 218L161 216L157 215L158 212L162 214L163 212L166 215L166 218L171 220L172 222L173 218L170 216L171 212L178 214L187 207L189 209L195 211L196 217L194 217L195 220L200 220L198 223L201 223L210 226L215 220L216 220L217 225L210 232L212 238L211 242L215 248L214 250L210 251L205 248L202 252L196 248L192 250L195 256L189 268L189 269L181 272L181 278L186 281L186 285L187 286L186 292L193 296L184 300L187 305L188 311L190 312L193 316L191 318L188 317L181 320L180 323L183 330L181 331L179 333L180 334L177 336L177 348L174 349L170 347L169 352L163 354L162 361L160 359L152 358L151 354L158 354L157 348L159 340L155 338L155 333L145 338L145 325L143 323L139 321L136 325L136 333L132 332Z'],['Beja','M108 877L112 863L112 857L113 855L112 850L109 849L112 834L115 837L117 835L121 835L129 847L132 844L138 848L140 846L143 847L143 838L146 835L148 835L148 829L150 828L159 828L161 826L165 827L165 825L175 827L181 829L180 825L185 819L184 817L186 801L183 795L178 796L178 794L176 796L175 792L171 789L169 786L172 778L176 780L177 773L180 773L180 770L184 773L187 773L188 764L194 765L197 761L200 761L211 757L211 748L206 737L207 736L210 740L220 738L222 737L228 742L233 739L254 751L256 751L257 753L261 751L279 761L284 759L291 761L294 763L297 762L305 763L305 760L309 758L314 750L318 748L319 744L318 742L325 742L328 738L331 739L336 736L337 737L342 749L350 752L349 757L356 770L356 766L359 767L360 764L363 764L366 767L368 764L370 764L369 766L372 764L374 765L377 760L381 759L382 761L385 758L386 759L388 757L388 761L383 768L385 770L383 778L380 780L378 795L375 795L371 797L369 796L368 793L364 791L359 794L360 799L353 801L348 799L339 804L341 809L340 815L336 819L336 825L330 835L319 845L318 845L316 846L316 849L315 850L313 857L312 858L311 862L312 864L311 865L311 868L309 867L308 872L307 872L306 876L304 876L304 881L302 883L303 885L301 885L302 891L300 890L298 892L293 890L292 893L290 893L290 895L287 896L286 898L284 896L282 897L280 895L272 896L266 900L265 898L265 900L260 902L257 905L256 903L255 906L252 906L251 908L246 909L246 912L244 912L244 914L241 913L239 915L239 913L234 915L232 914L232 916L230 916L229 919L231 922L226 924L225 927L223 927L220 931L218 929L208 928L201 926L193 918L189 918L189 915L191 914L189 913L189 910L183 908L181 911L180 909L179 910L177 909L168 911L167 917L166 918L164 918L162 920L157 918L153 919L145 913L142 915L138 915L135 920L131 915L128 916L122 915L121 916L119 909L113 909L111 907L113 889Z'],['Braga','M110 104L111 105L118 104L118 103L121 103L122 100L125 101L127 99L131 99L133 101L134 96L140 100L144 98L146 102L150 101L150 97L149 94L151 91L152 91L153 82L156 80L158 80L158 82L161 81L167 76L173 76L174 74L178 76L184 76L186 72L190 74L201 66L205 67L206 65L216 67L222 64L223 67L220 71L221 76L218 78L217 85L212 90L222 89L224 87L232 90L233 92L230 96L230 106L248 109L252 104L255 106L258 112L256 115L254 116L255 117L253 118L254 119L250 121L250 124L246 123L244 128L241 128L239 130L239 139L235 143L235 145L234 145L233 146L235 147L232 155L226 161L220 156L217 159L212 156L208 153L209 150L206 149L205 145L203 146L202 143L198 143L197 143L197 146L193 146L189 151L189 156L187 157L183 155L182 150L171 153L173 149L171 148L166 152L162 150L156 151L153 156L141 155L140 157L137 149L142 146L140 143L139 144L133 141L131 136L126 137L119 132L115 131L113 126Z'],['Castelo Branco','M186 452L190 449L189 445L195 444L196 442L199 443L202 438L205 439L208 437L212 425L215 426L218 425L217 421L220 423L222 421L225 422L225 418L227 420L229 420L228 417L230 419L231 417L233 417L235 419L237 414L244 414L242 408L250 403L256 405L258 408L260 403L259 401L260 400L257 400L261 398L263 402L263 401L268 397L267 396L270 394L269 391L263 387L263 384L260 384L258 380L262 375L262 370L264 369L269 369L273 365L281 362L286 357L288 352L291 353L292 355L294 353L299 354L301 349L302 344L306 339L310 337L312 340L315 339L320 341L325 339L327 341L327 338L330 335L333 337L335 335L338 336L337 349L333 356L329 358L334 363L343 365L347 360L354 363L358 360L359 355L362 352L364 354L365 359L364 360L366 361L374 361L376 359L385 365L384 369L381 368L376 371L374 379L376 381L375 387L379 393L380 392L387 393L391 402L394 403L393 405L396 407L396 411L398 412L395 419L396 420L395 422L395 426L392 429L393 440L389 443L386 448L383 448L380 451L382 459L376 478L369 481L360 479L356 482L341 479L329 484L323 482L318 483L311 480L299 479L296 481L292 481L290 484L283 487L278 482L272 487L271 493L266 494L264 499L256 504L258 497L253 492L254 490L252 490L252 487L250 487L250 484L246 483L245 480L243 479L239 481L236 480L237 469L236 465L235 464L231 467L229 464L226 465L224 463L222 466L221 477L218 481L222 489L220 488L210 490L207 487L197 485L195 483L195 484L196 472L195 471L196 462L194 457L191 459L188 457Z'],['Coimbra','M95 379L105 349L114 315L132 332L136 333L136 325L139 321L143 323L145 325L145 338L155 333L155 338L159 340L157 348L158 354L151 354L152 358L160 359L162 361L164 359L163 354L169 352L170 347L174 349L177 348L178 343L181 346L182 345L185 346L193 353L195 353L199 349L202 349L202 351L205 348L210 351L210 349L213 349L220 343L229 339L236 333L240 332L247 324L255 319L256 322L260 327L258 330L252 332L253 335L256 337L260 337L259 347L266 351L265 354L259 356L256 364L256 365L259 365L262 370L262 375L258 380L260 384L263 384L263 387L269 391L270 394L267 396L268 397L263 401L263 402L261 398L257 400L260 400L259 401L260 403L258 408L256 405L250 404L242 408L244 414L237 414L235 419L233 417L231 417L230 419L228 417L229 420L227 420L225 418L225 422L222 421L220 423L217 421L217 426L213 425L212 428L210 426L214 422L212 417L207 411L209 401L203 397L199 405L194 402L193 404L189 406L186 413L190 417L188 423L184 420L183 417L181 422L175 428L175 429L173 429L169 428L174 423L170 419L170 414L167 410L165 412L167 413L167 415L162 411L162 414L157 417L152 418L152 422L150 425L148 422L148 410L146 409L142 409L139 416L135 417L135 413L131 412L130 409L126 409L117 407L114 408L111 412L105 409L101 410L101 408L97 406L102 388L100 387L100 384Z'],['Guarda','M252 332L256 330L258 330L260 327L256 322L256 317L262 317L266 313L279 309L280 307L292 304L291 302L295 292L294 290L298 288L296 284L299 282L295 281L291 277L290 274L294 271L292 267L285 264L293 249L295 247L302 247L307 255L311 258L312 258L318 246L320 246L322 247L323 239L329 234L330 228L322 224L322 220L328 219L327 213L330 200L333 196L341 194L350 198L354 198L356 192L361 188L361 193L359 196L364 196L366 198L363 202L363 207L370 210L372 214L379 215L379 217L383 215L388 217L390 222L399 232L401 241L403 244L407 245L408 251L404 253L405 261L403 272L406 277L407 286L409 287L402 300L401 306L408 309L409 316L406 318L401 328L403 336L411 344L409 346L409 352L402 354L398 358L398 364L392 366L385 365L376 359L374 361L366 361L364 360L365 359L364 354L362 352L359 355L358 360L354 363L347 360L343 365L334 363L329 358L333 356L337 349L338 336L335 335L333 337L330 335L327 338L327 341L325 339L320 341L315 339L312 340L310 337L306 339L303 342L299 354L294 353L292 355L291 353L288 352L286 357L281 362L273 365L269 369L264 369L262 370L259 365L256 365L256 364L259 356L265 354L266 350L259 347L260 337L256 337ZM314 242L316 237L322 241L319 245Z'],['Leiria','M21 538L22 536L25 536L25 535L27 537L29 538L31 536L31 534L34 535L41 529L48 523L51 516L56 511L60 509L60 507L62 505L70 494L71 495L69 489L74 469L97 406L101 408L101 410L105 409L111 412L114 408L116 407L126 409L130 409L131 412L135 413L135 417L139 416L142 409L147 409L148 410L148 422L150 425L152 422L152 418L157 417L162 414L162 411L167 415L167 413L165 412L167 410L170 414L170 419L174 423L169 428L174 429L175 428L181 422L183 417L184 420L188 423L190 417L186 413L190 405L193 404L194 402L199 405L203 397L209 401L207 411L212 417L214 422L210 426L212 428L209 435L205 439L202 438L199 443L196 442L195 444L189 445L190 449L186 452L188 454L185 455L180 453L182 456L181 461L179 458L174 462L170 461L163 467L163 462L159 446L155 450L152 448L149 454L143 457L136 455L130 458L129 463L131 468L129 469L129 471L136 473L134 480L126 484L128 490L128 497L130 499L124 507L121 504L119 505L122 515L117 516L111 514L96 518L90 532L86 531L83 535L81 539L84 546L81 551L78 551L76 548L72 548L64 555L63 559L60 563L59 562L55 567L52 560L54 555L52 549L45 549L44 546L41 548L38 553L31 551L28 545L28 542L26 540L27 539L26 539L26 540Z'],['Lisboa','M7 649L15 634L20 618L18 607L20 599L19 593L30 568L31 551L38 553L41 548L44 546L45 549L52 549L54 555L52 560L55 567L63 560L63 556L67 551L71 550L72 548L75 547L78 551L83 550L85 552L84 559L87 558L95 562L95 560L100 559L102 563L106 564L108 570L107 571L103 573L99 571L95 574L101 582L110 587L114 596L111 597L108 602L102 602L105 604L102 608L102 611L100 613L104 615L98 618L98 622L95 626L95 629L82 647L79 641L78 634L69 646L68 655L63 663L50 667L40 665L34 670L23 665L20 665L20 666L19 667L11 665L9 663L12 655Z'],['Portalegre','M179 587L186 576L195 572L203 565L203 563L207 559L207 555L210 552L213 552L214 554L218 554L220 549L226 541L225 537L230 536L231 534L235 534L239 528L238 526L231 521L229 516L231 515L229 512L233 508L237 499L243 502L252 509L256 503L260 502L264 499L266 494L271 493L272 487L274 485L279 482L284 487L290 484L292 481L298 479L300 481L300 485L304 494L310 497L314 504L320 505L322 513L324 515L327 513L327 515L335 519L332 524L333 528L330 534L332 536L333 543L344 554L341 558L342 567L347 571L358 574L356 584L357 586L363 588L372 584L379 588L384 596L383 600L385 603L374 622L370 625L373 631L372 633L368 635L364 643L360 643L357 645L348 655L345 653L345 650L344 649L347 644L346 642L347 640L346 639L345 640L342 637L340 637L340 639L337 640L335 638L333 639L330 641L331 644L330 645L326 646L326 645L324 646L324 644L320 645L318 639L315 637L318 636L315 631L316 626L309 621L311 620L309 619L311 614L308 612L306 612L306 610L302 610L299 606L296 609L298 611L298 613L294 615L294 616L289 616L284 621L286 622L284 622L284 624L277 621L275 624L270 619L268 623L264 626L262 625L261 627L252 626L248 625L248 621L245 620L245 617L241 612L237 613L232 618L227 619L228 611L219 604L217 606L217 612L215 613L212 606L213 604L215 605L214 603L210 603L210 605L207 602L206 604L204 603L197 611L196 606L194 607L191 605L190 597L188 598L187 596L187 592Z'],['Porto','M113 143L115 131L119 132L126 137L129 136L131 137L133 141L139 144L140 143L142 145L137 149L140 157L141 155L153 156L156 151L162 150L166 152L171 148L173 149L171 153L182 150L183 155L187 157L189 156L189 151L193 146L197 146L197 143L198 143L202 143L203 146L205 145L206 149L209 150L208 153L212 156L217 159L220 156L225 161L232 155L234 150L234 153L238 154L235 159L244 164L242 166L242 170L245 171L245 174L248 176L246 182L247 186L245 190L246 191L243 196L243 199L237 199L236 200L222 205L218 205L216 203L210 206L200 204L197 207L190 210L186 207L183 211L178 214L171 212L170 216L173 218L172 222L171 220L166 218L166 215L163 212L162 214L158 212L157 215L161 216L157 218L157 220L156 220L153 219L152 214L148 217L147 219L142 220L140 217L134 219L131 195L129 194L127 188L125 188L125 189L120 158L118 156L117 150L115 151Z'],['Viana do Castelo','M99 77L102 66L100 62L101 56L108 47L118 43L120 36L132 29L132 24L136 20L142 19L149 19L152 18L153 14L164 14L166 16L170 14L173 15L176 12L181 14L183 10L185 10L189 6L191 6L193 3L197 4L200 0L202 2L203 17L212 14L216 16L217 21L217 27L211 29L209 32L206 33L204 38L198 46L200 54L204 53L206 56L205 67L201 66L196 71L190 74L187 72L184 76L178 76L174 74L173 76L167 76L161 81L158 82L158 80L155 80L153 82L152 91L151 91L149 95L150 97L150 101L146 102L144 98L140 100L134 96L133 101L131 99L127 99L125 101L122 100L121 103L119 102L118 104L111 105L108 101L107 93L105 91L105 92Z'],['Vila Real','M212 90L217 85L218 78L221 76L220 71L223 67L222 64L224 62L228 63L234 54L237 55L242 53L244 44L247 44L246 57L249 60L250 57L253 55L253 53L261 52L265 49L269 50L274 47L281 53L291 52L288 59L288 63L301 60L303 58L302 56L304 55L305 54L306 56L311 56L312 61L315 62L315 67L319 63L320 60L324 58L325 60L331 60L348 53L349 55L347 63L348 64L347 66L349 72L353 74L352 80L350 81L347 85L346 91L342 99L340 108L340 114L344 122L336 123L334 128L334 133L329 134L329 135L324 137L324 146L326 150L325 152L327 155L332 156L325 158L323 162L325 164L320 167L321 175L317 174L314 182L311 181L309 184L304 184L301 188L297 186L296 189L291 192L280 191L275 195L263 193L260 191L258 194L249 192L244 199L243 196L246 191L245 190L247 186L246 182L248 176L245 174L245 171L242 170L242 166L244 164L235 159L238 154L234 153L235 147L233 146L234 145L235 145L235 143L239 139L239 130L241 128L244 128L246 123L250 124L250 121L254 119L253 118L255 117L254 116L257 115L258 111L252 104L248 109L230 106L230 96L233 92L226 88Z'],['Viseu','M177 343L177 336L180 334L179 333L181 331L183 330L180 323L181 320L188 317L191 318L193 316L190 312L188 311L187 305L184 300L193 296L186 292L187 286L186 285L186 281L181 278L181 272L189 269L189 268L195 256L192 250L196 248L202 252L205 248L211 251L214 250L215 248L211 242L212 238L210 232L217 225L216 220L215 220L210 226L201 223L198 223L200 220L195 220L194 217L196 217L196 213L191 209L197 207L200 204L210 206L216 203L218 205L222 205L236 200L237 199L244 199L249 192L258 194L260 191L263 193L275 195L280 191L291 192L296 189L297 186L301 188L303 184L309 184L311 181L320 185L323 192L325 194L333 194L327 213L328 219L322 220L322 224L330 228L328 235L323 239L322 247L320 246L318 246L314 256L311 258L302 247L295 247L291 251L291 255L285 264L292 267L294 271L290 274L291 277L295 281L299 282L296 284L298 288L294 290L295 292L291 302L292 304L280 307L279 309L266 313L262 317L256 317L256 319L253 319L247 324L240 332L236 333L229 339L224 341L213 349L210 349L210 351L205 348L202 351L201 349L196 351L195 353L193 353L185 346L182 345L181 346L179 344Z'],['Bragança','M314 182L317 174L321 175L320 174L320 167L325 164L323 162L325 158L332 157L325 152L326 150L324 146L324 137L329 135L329 134L334 133L334 128L336 123L344 122L340 114L340 108L342 99L346 91L347 85L353 79L353 74L349 72L347 63L349 55L348 54L352 45L350 41L352 34L355 34L357 31L361 32L365 35L368 40L372 38L377 39L381 35L384 36L386 40L394 41L398 40L405 40L406 31L413 33L415 41L423 43L434 41L438 40L440 36L445 41L442 52L450 54L448 61L448 64L445 69L446 72L442 79L445 83L445 90L452 96L459 94L461 90L474 92L482 95L489 100L492 105L497 108L499 112L495 115L491 122L488 123L489 126L487 126L488 129L484 130L481 136L483 138L482 140L477 143L480 146L479 148L474 149L472 146L469 148L468 151L471 153L465 155L463 158L465 159L462 161L462 163L454 166L454 167L456 169L453 171L451 171L449 169L445 175L442 176L440 176L439 173L438 175L436 174L433 175L430 175L430 177L424 182L424 185L421 189L413 196L412 198L415 202L405 216L398 217L391 215L388 217L383 215L380 217L378 215L372 214L370 210L363 206L363 202L366 198L364 196L359 196L361 193L361 188L359 191L356 193L354 198L350 198L341 194L336 196L332 194L325 194L323 192L320 185Z'],['Évora','M132 684L144 670L150 668L153 663L156 662L154 658L157 653L149 653L152 648L156 644L160 647L166 639L168 639L169 641L173 638L172 637L174 635L179 638L182 634L184 637L185 632L187 636L191 637L190 640L193 642L197 640L201 644L199 646L201 647L204 646L204 649L209 651L211 645L208 642L206 644L205 640L202 638L202 636L206 633L203 630L199 631L199 629L190 625L194 619L195 613L194 612L196 610L197 611L204 603L206 604L207 602L210 605L210 603L214 603L215 605L213 604L212 606L215 613L217 612L218 605L223 606L225 609L228 611L227 619L232 618L237 613L241 612L245 617L245 620L248 621L248 625L261 627L262 625L264 626L267 625L270 619L275 624L277 621L284 624L284 622L286 622L284 621L289 616L294 616L294 615L298 613L298 611L296 609L299 606L302 610L306 610L306 612L308 612L311 614L309 619L311 620L309 621L316 626L315 631L318 636L315 637L318 639L320 645L324 644L324 646L326 645L326 646L330 645L331 644L330 641L335 638L337 640L340 639L340 637L343 637L345 640L346 639L347 640L346 642L347 644L344 649L345 650L345 653L348 655L340 660L339 665L338 677L339 679L342 680L340 682L339 687L336 689L333 695L333 699L332 701L331 708L332 708L334 707L334 709L328 716L331 715L337 719L338 724L348 736L353 746L356 747L357 753L362 764L360 764L359 767L356 766L356 770L355 769L349 757L350 752L342 749L337 737L336 736L331 739L328 738L325 742L318 742L319 744L318 748L314 750L309 758L305 760L304 763L297 762L294 763L291 761L284 759L279 761L272 758L266 752L261 751L257 753L256 751L254 751L233 739L228 742L222 737L220 738L210 740L207 736L205 738L201 734L190 732L189 728L182 728L188 720L185 718L188 718L187 715L182 716L182 713L184 711L175 695L167 699L164 698L159 700L159 697L157 698L156 694L155 694L153 695L155 700L151 701L151 698L145 697L145 694L142 695L139 693L135 694Z'],['Santarém','M81 539L86 532L90 532L96 518L111 514L117 516L122 515L119 505L121 504L124 507L130 499L128 497L128 490L126 484L134 480L136 473L129 471L129 469L131 468L129 463L129 459L136 455L143 457L149 454L152 448L155 450L159 446L163 462L163 467L170 461L174 462L179 458L181 461L182 456L180 453L185 455L188 454L188 457L191 459L194 457L196 464L195 466L195 471L196 471L195 484L195 483L197 485L207 487L210 490L220 488L222 489L218 481L221 477L222 466L224 463L226 465L229 464L231 467L235 464L237 476L236 480L239 481L243 479L245 480L246 483L250 484L250 487L252 487L252 490L254 490L253 492L258 497L254 508L252 509L242 501L236 499L233 508L229 512L231 515L229 516L231 521L238 526L239 528L235 534L231 534L230 536L225 537L226 541L220 549L218 554L214 554L213 552L210 552L207 555L207 559L203 563L203 565L195 572L186 576L179 586L180 589L187 592L187 596L188 598L190 597L191 605L193 607L196 606L197 608L194 612L195 613L194 619L190 625L199 629L199 631L203 630L206 633L202 636L202 638L205 640L206 644L208 642L211 645L208 651L204 649L204 646L201 647L199 646L201 644L197 640L193 642L190 640L191 637L187 636L185 632L184 637L182 634L179 638L174 635L172 637L173 638L169 641L168 639L166 639L160 647L156 644L149 653L145 651L143 652L139 649L141 638L137 640L135 644L134 644L125 637L125 641L120 650L118 657L112 658L105 653L98 657L96 656L95 658L97 659L95 659L86 640L95 629L95 626L98 622L98 618L104 615L100 613L102 611L102 608L105 604L102 602L108 602L111 597L114 596L110 587L101 582L95 574L99 571L103 573L107 571L108 570L106 564L102 563L100 559L95 560L95 562L87 558L84 559L85 552L82 550L84 546Z'],['Setúbal','M42 672L46 670L60 667L60 672L61 671L61 673L67 675L73 670L73 668L75 668L75 662L80 657L77 657L79 654L84 655L88 653L83 654L84 653L80 653L83 649L85 650L82 651L83 651L85 650L85 649L88 649L85 648L87 646L83 647L86 645L84 645L86 641L90 645L93 655L96 659L96 656L98 657L105 653L112 658L118 657L120 650L125 641L125 637L134 644L135 644L137 640L141 638L140 641L140 650L143 652L145 651L149 653L157 653L154 658L156 662L153 663L150 668L144 670L142 674L133 682L132 684L135 694L139 693L142 695L145 694L145 697L151 698L151 701L155 700L153 695L155 694L156 694L157 698L159 697L159 700L164 698L167 699L175 695L184 711L182 713L182 716L187 715L188 718L185 718L188 720L182 728L189 728L190 732L201 734L209 742L211 748L211 757L200 761L197 761L194 765L188 764L187 773L184 773L180 770L180 773L177 773L176 780L173 777L171 779L170 787L175 792L176 796L178 794L178 796L183 795L186 801L184 817L185 819L180 825L181 829L175 827L165 825L165 827L161 826L159 828L150 828L148 829L148 835L146 835L143 838L143 847L140 846L138 848L132 844L128 847L127 843L125 842L121 835L114 837L112 834L111 818L110 813L106 812L105 813L104 812L103 813L105 815L101 812L103 812L101 809L98 809L98 811L98 810L105 796L112 773L115 756L114 738L108 719L95 705L98 705L98 707L97 705L99 709L99 706L108 714L106 714L107 717L112 726L111 724L113 720L110 717L111 715L116 721L122 719L132 722L126 715L123 715L122 701L125 700L120 699L120 692L121 690L119 691L119 694L115 697L111 693L110 694L113 696L110 698L114 700L110 700L112 701L110 701L110 702L108 700L110 701L108 702L113 702L118 704L115 703L115 707L113 705L115 709L113 708L113 709L111 709L112 706L110 706L110 708L110 706L109 707L109 706L104 702L97 700L92 702L91 706L84 708L83 710L77 714L72 716L66 715L62 717L57 717L52 721L49 720L54 708L54 698L49 682Z'],['Faro','M82 988L87 979L88 974L91 971L95 963L96 959L94 954L97 952L102 941L100 931L104 925L111 907L113 909L119 909L121 916L122 915L128 916L131 915L135 920L138 915L142 915L145 913L153 919L157 918L162 920L164 918L166 918L167 917L168 911L177 909L179 910L180 909L181 911L183 908L189 910L189 913L191 914L189 915L189 918L193 918L201 926L208 928L218 929L220 931L223 927L225 927L226 924L231 922L229 920L230 916L232 916L232 914L234 915L236 913L237 915L239 913L239 915L241 913L244 914L244 912L246 912L246 909L251 908L252 906L255 906L256 903L256 905L258 905L260 902L265 900L265 898L266 900L270 897L271 898L272 896L278 895L286 898L287 896L290 895L290 893L292 893L293 890L298 892L300 890L305 892L306 896L309 898L309 902L310 905L310 910L312 912L310 914L313 917L313 932L316 940L314 944L317 949L318 957L320 960L310 958L293 965L261 989L258 992L251 997L249 999L247 1000L240 998L217 981L203 975L192 976L186 978L177 973L165 976L150 970L142 969L132 971L131 977L122 976L113 980L104 981L102 984L97 984L94 989L92 992L90 992L89 993L87 987L84 987L84 989Z']];
+const CAP={"Aveiro": "aveiro", "Beja": "beja", "Braga": "braga", "Castelo Branco": "castelo-branco", "Coimbra": "coimbra", "Guarda": "guarda", "Leiria": "leiria", "Lisboa": "lisboa", "Portalegre": "portalegre", "Porto": "porto", "Viana do Castelo": "viana-do-castelo", "Vila Real": "vila-real", "Viseu": "viseu", "Bragança": "braganca", "Évora": "evora", "Santarém": "santarem", "Setúbal": "setubal", "Faro": "faro"};
+const prj=([la,lo])=>[(lo+9.549835)*0.770513*192.5138,(42.154311-la)*192.5138];
+const ISL=[["Desertas","madeira","",[[-16.4864,32.4922],[-16.5224,32.5394],[-16.5296,32.5479],[-16.5368,32.558],[-16.5404,32.5681],[-16.544,32.58],[-16.526,32.5665],[-16.508,32.5445],[-16.4936,32.5175],[-16.4864,32.4922]]],["Madeira","madeira","funchal",[[-16.7888,32.6863],[-16.8068,32.6576],[-16.8464,32.6441],[-16.8968,32.6408],[-16.976,32.6475],[-17.1416,32.7049],[-17.1812,32.7252],[-17.2136,32.7505],[-17.2424,32.7792],[-17.2496,32.7961],[-17.2532,32.8147],[-17.246,32.8282],[-17.2316,32.8349],[-17.2244,32.84],[-17.1992,32.8687],[-17.192,32.8721],[-17.1848,32.8738],[-17.1776,32.8721],[-17.1668,32.8687],[-17.156,32.862],[-17.1308,32.8383],[-17.12,32.8349],[-17.1164,32.8333],[-17.0948,32.8282],[-17.0696,32.8147],[-17.0408,32.813],[-17.0156,32.8164],[-16.994,32.8282],[-16.9796,32.8333],[-16.958,32.8383],[-16.9184,32.8417],[-16.904,32.8366],[-16.8716,32.8181],[-16.8608,32.813],[-16.8104,32.7792],[-16.796,32.7742],[-16.7852,32.7725],[-16.7492,32.7708],[-16.7312,32.7674],[-16.7132,32.759],[-16.7024,32.764],[-16.6916,32.7674],[-16.6808,32.764],[-16.6736,32.759],[-16.6916,32.7556],[-16.724,32.7404],[-16.7384,32.7387],[-16.7492,32.7303],[-16.7816,32.6965],[-16.7888,32.6863]]],["Porto Santo","madeira","porto-santo",[[-16.3388,33.0578],[-16.3532,33.0443],[-16.364,33.0342],[-16.3784,33.0325],[-16.4,33.0393],[-16.4,33.046],[-16.3892,33.0477],[-16.3784,33.0511],[-16.3748,33.0578],[-16.3604,33.0899],[-16.3424,33.1051],[-16.3172,33.1102],[-16.2956,33.1017],[-16.2884,33.1085],[-16.2884,33.0798],[-16.2848,33.068],[-16.274,33.0595],[-16.31,33.0663],[-16.3244,33.0663],[-16.3388,33.0578]]],["Santa Maria","acores","vila-do-porto",[[-25.0653,37.0209],[-25.0473,37.0108],[-25.0293,36.9922],[-25.0185,36.9703],[-25.0113,36.95],[-25.0257,36.9348],[-25.0617,36.9365],[-25.1193,36.9534],[-25.1517,36.9466],[-25.1697,36.9466],[-25.1769,36.9568],[-25.1841,36.9686],[-25.1949,36.9804],[-25.2021,36.9905],[-25.1913,37.0007],[-25.1697,37.0159],[-25.1337,37.0226],[-25.0941,37.0243],[-25.0653,37.0209]]],["São Miguel","acores","ponta-delgada",[[-25.1985,37.8652],[-25.1589,37.8517],[-25.1337,37.823],[-25.1337,37.7859],[-25.1553,37.7538],[-25.1949,37.7403],[-25.3281,37.7268],[-25.3713,37.7166],[-25.4217,37.7132],[-25.4649,37.7149],[-25.4901,37.7132],[-25.5045,37.7065],[-25.5333,37.72],[-25.5585,37.7284],[-25.6161,37.7403],[-25.7025,37.7436],[-25.8249,37.8162],[-25.8609,37.8534],[-25.8429,37.9057],[-25.7637,37.9108],[-25.7385,37.9057],[-25.7025,37.8821],[-25.6989,37.8737],[-25.6989,37.8618],[-25.6953,37.8534],[-25.6881,37.8466],[-25.6809,37.8433],[-25.5549,37.8298],[-25.5405,37.8331],[-25.5117,37.8466],[-25.4973,37.85],[-25.4901,37.8483],[-25.4685,37.8348],[-25.4577,37.8298],[-25.4433,37.8365],[-25.3389,37.8618],[-25.1985,37.8652]]],["Pico","acores","madalena",[[-28.1109,38.4461],[-28.0641,38.4427],[-28.0461,38.4326],[-28.0389,38.4089],[-28.0533,38.3988],[-28.0857,38.3988],[-28.1613,38.4072],[-28.1865,38.4056],[-28.2045,38.4005],[-28.2405,38.3769],[-28.2549,38.3819],[-28.2621,38.3954],[-28.2729,38.4056],[-28.2981,38.4106],[-28.4385,38.414],[-28.4601,38.4056],[-28.5249,38.4545],[-28.5501,38.4849],[-28.5501,38.5288],[-28.5177,38.5508],[-28.4853,38.5575],[-28.4133,38.5558],[-28.3737,38.5508],[-28.2729,38.5018],[-28.2405,38.49],[-28.2369,38.4883],[-28.2261,38.4849],[-28.2081,38.4714],[-28.1973,38.468],[-28.1757,38.4647],[-28.1109,38.4461]]],["Faial","acores","horta",[[-28.6113,38.5981],[-28.5969,38.5525],[-28.6041,38.5508],[-28.6365,38.5406],[-28.6437,38.5356],[-28.6365,38.5288],[-28.6365,38.5254],[-28.6329,38.5238],[-28.6221,38.5221],[-28.6365,38.5153],[-28.6473,38.5153],[-28.6725,38.5221],[-28.6833,38.5221],[-28.7157,38.5153],[-28.7265,38.5153],[-28.7481,38.5238],[-28.7769,38.5542],[-28.7949,38.5694],[-28.8417,38.5913],[-28.8417,38.5997],[-28.8093,38.6048],[-28.7805,38.6048],[-28.7661,38.6065],[-28.7553,38.6116],[-28.7445,38.62],[-28.7301,38.6386],[-28.7193,38.6453],[-28.6329,38.6133],[-28.6113,38.5981]]],["São Jorge","acores","velas",[[-27.8913,38.6048],[-27.8157,38.5829],[-27.7797,38.5677],[-27.7617,38.5491],[-27.7761,38.544],[-27.7977,38.5423],[-27.8373,38.5423],[-27.8517,38.5474],[-27.8841,38.5609],[-27.9165,38.566],[-27.9309,38.571],[-27.9489,38.5778],[-27.9633,38.5862],[-27.9777,38.593],[-28.0029,38.5896],[-28.0209,38.5981],[-28.0353,38.5896],[-28.0425,38.5947],[-28.0605,38.6116],[-28.0749,38.6183],[-28.1793,38.6453],[-28.1973,38.6555],[-28.2153,38.6825],[-28.2225,38.6859],[-28.2297,38.6859],[-28.2333,38.6825],[-28.2369,38.6825],[-28.2477,38.6859],[-28.2513,38.6892],[-28.2477,38.6943],[-28.2477,38.6977],[-28.2585,38.6994],[-28.2657,38.7027],[-28.3125,38.7348],[-28.3161,38.7416],[-28.3161,38.7551],[-28.2981,38.75],[-28.2657,38.7315],[-28.2513,38.7281],[-28.2333,38.7264],[-28.0353,38.6656],[-27.8913,38.6048]]],["Terceira","acores","angra-do-heroismo",[[-27.0201,38.6943],[-27.0273,38.6892],[-27.0489,38.6825],[-27.0561,38.6791],[-27.0561,38.6707],[-27.0525,38.6538],[-27.0561,38.6453],[-27.0597,38.642],[-27.0885,38.6318],[-27.1137,38.6386],[-27.1821,38.6386],[-27.2037,38.6521],[-27.2181,38.642],[-27.2289,38.6403],[-27.2541,38.6521],[-27.2793,38.6572],[-27.3045,38.6588],[-27.3261,38.6656],[-27.3513,38.6842],[-27.3729,38.7078],[-27.3837,38.7281],[-27.3909,38.7585],[-27.3693,38.7821],[-27.3333,38.7973],[-27.2973,38.8041],[-27.1461,38.7956],[-27.1173,38.7855],[-27.0741,38.7669],[-27.0417,38.745],[-27.0381,38.7247],[-27.0417,38.7146],[-27.0345,38.7078],[-27.0237,38.7027],[-27.0201,38.6943]]],["Graciosa","acores","santa-cruz-da-graciosa",[[-27.9849,39.0151],[-28.0029,39.0151],[-28.0245,39.0185],[-28.0461,39.0253],[-28.0605,39.0371],[-28.0713,39.0523],[-28.0713,39.0675],[-28.0533,39.0979],[-28.0461,39.1029],[-28.0353,39.1046],[-28.0245,39.1029],[-28.0137,39.0979],[-28.0065,39.1046],[-27.9921,39.0877],[-27.9597,39.0658],[-27.9417,39.0523],[-27.9345,39.0354],[-27.9489,39.0236],[-27.9669,39.0168],[-27.9849,39.0151]]],["Flores","acores","santa-cruz-das-flores",[[-31.2069,39.5082],[-31.1997,39.5014],[-31.1853,39.4964],[-31.1745,39.4947],[-31.1601,39.5014],[-31.1421,39.4829],[-31.1313,39.466],[-31.1313,39.4238],[-31.1385,39.4001],[-31.1565,39.3731],[-31.1781,39.3562],[-31.1925,39.3647],[-31.2141,39.3579],[-31.2357,39.3562],[-31.2537,39.3579],[-31.2681,39.3647],[-31.2789,39.3782],[-31.2861,39.3984],[-31.2861,39.4153],[-31.2753,39.4255],[-31.2825,39.4423],[-31.2753,39.4575],[-31.2681,39.4727],[-31.2609,39.4913],[-31.2573,39.5082],[-31.2393,39.5183],[-31.2177,39.5217],[-31.1997,39.5217],[-31.2069,39.5082]]],["Corvo","acores","corvo",[[-31.1169,39.7277],[-31.0809,39.7226],[-31.0809,39.6939],[-31.0989,39.6635],[-31.1313,39.6585],[-31.1313,39.6652],[-31.1493,39.6956],[-31.1529,39.7007],[-31.1493,39.7108],[-31.1421,39.721],[-31.1277,39.7277],[-31.1169,39.7277]]]];
+const BOX={acores:{x:-550,y:250,w:520,h:360,lo0:-31.29,la0:39.73,k:86,cos:0.785,px:48,py:72,t:'Açores'},madeira:{x:-550,y:640,w:520,h:280,lo0:-17.27,la0:33.12,k:305,cos:0.84,px:132,py:52,t:'Madeira'}};
+const prjI=(g,[la,lo])=>{const b=BOX[g];return [b.x+b.px+(lo-b.lo0)*b.cos*b.k,b.y+b.py+(b.la0-la)*b.k]};
+const INF={acores:1,madeira:1};
+const ILB={Corvo:[14,4,'start'],Flores:[0,40,'middle'],Graciosa:[0,-20,'middle'],'São Jorge':[-10,-20,'middle'],Faial:[-14,-12,'end'],Pico:[0,36,'middle'],Terceira:[16,-18,'start'],'São Miguel':[0,-22,'middle'],'Santa Maria':[0,36,'middle'],'Porto Santo':[0,-22,'middle'],Desertas:[18,14,'start']};
+const IRAW=ISL.map(([n,g,cap,r])=>r.map(([lo,la])=>prjI(g,[la,lo])));
+const ICEN=IRAW.map(r=>[r.reduce((s,p)=>s+p[0],0)/r.length,r.reduce((s,p)=>s+p[1],0)/r.length]);
+const grow=(i,[x,y])=>{const [cx,cy]=ICEN[i],f=INF[ISL[i][1]];return [cx+(x-cx)*f,cy+(y-cy)*f]};
+const IPATH=IRAW.map((r,i)=>'M'+r.map(p=>grow(i,p).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z');
+const xy=c=>c.isl?grow(islOf(c),prjI(c.isl,c.ll)):prj(c.ll);
+const RINGS=DIST.map(([n,d])=>d.split('Z').filter(Boolean).map(r=>r.replace('M','').split('L').map(p=>p.split(' ').map(Number))));
+const inRing=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const islOf=c=>{const [x,y]=prjI(c.isl,c.ll);let k=IRAW.findIndex((r,i)=>ISL[i][1]===c.isl&&inRing(x,y,r));if(k<0){let bd=1e9;IRAW.forEach((r,i)=>{if(ISL[i][1]!==c.isl)return;r.forEach(([px,py])=>{const d=(px-x)**2+(py-y)**2;if(d<bd){bd=d;k=i}})})}return k};
+const distOf=c=>{const [x,y]=prj(c.ll);const k=RINGS.findIndex(rs=>rs.some(r=>inRing(x,y,r)));if(k>=0)return k;let best=0,bd=1e9;RINGS.forEach((rs,i)=>rs.forEach(r=>r.forEach(([px,py])=>{const d=(px-x)**2+(py-y)**2;if(d<bd){bd=d;best=i}})));return best};
+$('map').innerHTML=DIST.map(([n,d],i)=>`<path d="${d}" data-i="${i}"><title>Distrito ${({Porto:'do',Guarda:'da'}[n]||'de')} ${n}: clica para ver ${n}</title></path>`).join('')+Object.values(BOX).map(b=>`<rect class="ibox" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="18"/><text class="ilbl" x="${b.x+20}" y="${b.y+40}">${b.t}</text>`).join('')+ISL.map(([n,g,cap],i)=>`<path class="isl${cap?'':' no'}" d="${IPATH[i]}" data-k="${i}"><title>${n}${cap?': clica para ver '+C.find(c=>c.id===cap).n:''}</title></path>`).join('')+ISL.map(([n],i)=>ILB[n]?`<text class="inm" data-k="${i}" x="${(ICEN[i][0]+ILB[n][0]).toFixed(1)}" y="${(ICEN[i][1]+ILB[n][1]).toFixed(1)}" text-anchor="${ILB[n][2]}">${n}</text>`:'').join('')+'<g id="pins"></g>';
+$('map').addEventListener('click',e=>{const p=e.target.closest('path');if(!p)return;const id=p.dataset.k!=null?ISL[+p.dataset.k][2]:CAP[DIST[+p.dataset.i][0]];if(id){S.a=id;$('eA').hidden=true;$('qA').removeAttribute('aria-invalid');draw()}});
+function drawMap(A,B){
+ const da=A.isl?-1:distOf(A),db=B&&!B.isl?distOf(B):-1;
+ const ka=A.isl?islOf(A):-1,kb=B&&B.isl?islOf(B):-1;
+ $('map').querySelectorAll('path[data-i]').forEach((p,i)=>{p.classList.toggle('a',i===da);p.classList.toggle('b',i===db&&i!==da)});
+ $('map').querySelectorAll('path[data-k]').forEach((p,i)=>{p.classList.toggle('a',i===ka);p.classList.toggle('b',i===kb&&i!==ka)});
+ $('map').querySelectorAll('text.inm').forEach(t=>{t.style.display=(+t.dataset.k===ka||+t.dataset.k===kb)?'none':''});
+ const used={};
+ const pin=(c,right)=>{const [x,y]=xy(c);if(c.isl){const b=BOX[c.isl],n=used[c.isl]=(used[c.isl]||0)+1,ly=b.y+b.h-22-(n-1)*44;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><line class="ld" x1="${x.toFixed(1)}" y1="${(y+9).toFixed(1)}" x2="${(b.x+30).toFixed(1)}" y2="${(ly-30).toFixed(1)}"/><text x="${b.x+24}" y="${ly}" style="font-size:36px">${c.n}</text>`}const e=x>300;const lx=e?x-22:x+22,anc=e?'end':'start';return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/><text x="${lx.toFixed(1)}" y="${(y+15).toFixed(1)}" text-anchor="${anc}">${c.n}</text>`};
+ $('pins').innerHTML=(B?pin(B):'')+pin(A);
+}
+const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/-/g,' ');
+const ALIAS=[['Agualva-Cacém','sintra'],['Queluz','sintra'],['Rio de Mouro','sintra'],['Algueirão-Mem Martins','sintra'],['Carcavelos','cascais'],['Estoril','cascais'],['Parede','cascais'],['Algés','oeiras'],['Carnaxide','oeiras'],['Paço de Arcos','oeiras'],['Sacavém','loures'],['Moscavide','loures'],['Costa da Caparica','almada'],['Corroios','seixal'],['Amora','seixal'],['Pinhal Novo','palmela'],['Quinta do Conde','sesimbra'],['Ericeira','mafra'],['Alverca do Ribatejo','vila-franca-de-xira'],['Póvoa de Santa Iria','vila-franca-de-xira'],['Ermesinde','valongo'],['Rio Tinto','gondomar'],['Senhora da Hora','matosinhos'],['São Mamede de Infesta','matosinhos'],['Leça da Palmeira','matosinhos'],['Esmoriz','ovar'],['Gafanha da Nazaré','ilhavo'],['Fátima','ourem'],['Vila Nova de Santo André','santiago-do-cacem'],['Quarteira','loule'],['Vilamoura','loule'],['Almancil','loule'],['Armação de Pêra','silves'],['Praia da Rocha','portimao'],['Monte Gordo','vila-real-de-santo-antonio'],['Fafe','fafe']].filter(([a,id])=>C.some(c=>c.id===id)&&!C.some(c=>c.n===a));
+function combo(q,ul,sel,err,optional){
+ let items=[],act=-1;
+ const pool=()=>C.map(c=>({id:c.id,n:c.n,sub:c.grp})).concat(ALIAS.map(([a,id])=>({id,n:a,sub:'concelho de '+C.find(c=>c.id===id).n})));
+ const close=()=>{ul.hidden=true;q.setAttribute('aria-expanded','false');act=-1};
+ const ok=()=>{err.hidden=true;q.removeAttribute('aria-invalid')};
+ const bad=m=>{err.textContent=m;err.hidden=false;q.setAttribute('aria-invalid','true')};
+ const pick=id=>{ok();close();sel.value=id;sel.dispatchEvent(new Event('change'));q.value=C.find(c=>c.id===id).n};
+ const paint=()=>{ul.querySelectorAll('li[data-id]').forEach((li,i)=>li.setAttribute('aria-selected',i===act))};
+ const check=()=>{
+  const raw=q.value.trim(),t=nz(raw);
+  if(!t){if(optional){ok();sel.value='';sel.dispatchEvent(new Event('change'))}else bad('Escreve o nome de um concelho ou cidade.');return}
+  const cur=C.find(c=>c.id===sel.value);if(cur&&nz(cur.n)===t){ok();return}
+  const hit=pool().find(c=>nz(c.n)===t);
+  if(hit)pick(hit.id);else bad(`Não encontrámos «${raw}». Escolhe um concelho ou cidade de Portugal continental a partir das sugestões.`);
+ };
+ q.addEventListener('focus',()=>setTimeout(()=>q.select(),0));
+ q.addEventListener('input',()=>{
+  ok();const t=nz(q.value.trim());
+  if(!t){close();return}
+  items=pool().filter(c=>nz(c.n).includes(t)).sort((x,y)=>(nz(x.n).startsWith(t)?0:1)-(nz(y.n).startsWith(t)?0:1)||x.n.localeCompare(y.n,'pt')).slice(0,10);
+  ul.innerHTML=items.length?items.map(c=>`<li role="option" data-id="${c.id}"><span>${c.n}</span><small>${c.sub}</small></li>`).join(''):'<li class="none">Nenhum concelho encontrado</li>';
+  act=items.length?0:-1;paint();ul.hidden=false;q.setAttribute('aria-expanded','true');
+ });
+ q.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();if(!ul.hidden&&items[act])pick(items[act].id);else{close();check()}return}
+  if(ul.hidden)return;
+  if(e.key==='ArrowDown'){act=Math.min(items.length-1,act+1);paint();e.preventDefault()}
+  else if(e.key==='ArrowUp'){act=Math.max(0,act-1);paint();e.preventDefault()}
+  else if(e.key==='Escape'){close()}
+ });
+ ul.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-id]');if(li){e.preventDefault();pick(li.dataset.id)}});
+ q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==q&&!ul.hidden)close();if(document.activeElement!==q)check()},150));
+}
+combo($('qA'),$('sA'),$('cityA'),$('eA'),false);combo($('qB'),$('sB'),$('cityB'),$('eB'),true);
+$('cityA').addEventListener('change',e=>{S.a=e.target.value;draw()});
+$('cityB').addEventListener('change',e=>{S.b=e.target.value;draw()});
+
+const OWN=0.6;
+const TR=[[20,50],[30,75],[50,110],[70,140],[90,200],[110,260]];
+const odd=()=>S.area<TR[S.typ][0]||S.area>TR[S.typ][1];
+function house(c,mine){
+ const od=odd(),rt=(t)=>t+(od?' · combinação pouco comum':''),ru=(c.ru||0.15)+(od?0.15:0);
+ const med=pm2(c)*S.area,own=['Condomínio, seguro e IMI',S.area*OWN,'','estimativa',0.5];
+ if(!mine)return [['Renda',med,'rent',S.ten?'renda mediana, para comparar':rt(c.rs||'INE'),ru]];
+ if(S.ten===1)return [own];
+ if(S.ten===2)return [['Prestação do crédito',S.loan,'rent','o teu valor',0],own];
+ return S.rent>0?[['Renda',S.rent,'rent','o teu valor',0]]:[['Renda',med,'rent',rt(c.rs||'INE'),ru]];
+}
+const tc=c=>{const a=S.ppl+1,L=NET[c.net].length;let t=S.tc[c.id];if(!Array.isArray(t)||t.length!==L){t=Array(L).fill(0);t[0]=a}return t.map(v=>clamp(v|0,0,a))};
+const hasCar=c=>{const t=tc(c);return NET[c.net].some((o,i)=>o.car&&t[i]>0)};
+function trans(c){
+ const a=S.ppl+1,k=S.kids,t=tc(c);let pub=0,cars=0;const parts=[];
+ NET[c.net].forEach((o,i)=>{const n=t[i];if(!n)return;
+  if(o.car){cars+=n;parts.push(n+(n>1?' carros':' carro'))}
+  else{pub+=o.p*(o.fam&&a+k>=3?Math.min(n,2):n);parts.push(n+'× '+o.n)}});
+ return {pub,cars,label:parts.length?parts.join(' + '):'Sem transporte (a pé ou de bicicleta)'};
+}
+function cost(c,mine){
+ const a=S.ppl+1,k=S.kids,tr=trans(c),nc=tr.cars;
+ const AE=1+0.5*(a-1)+0.3*k,incAE=S.inc>0?S.inc/AE:REF;
+ const fF=clamp((incAE/REF)**0.35,0.7,1.6),fS=clamp((incAE/REF)**1.1,0.3,3),en=clamp(0.85+incAE/8000,0.9,1.15);
+ const n=a+k,noGas=S.gas||!!c.isl,gasv=tbl(GASN,n,7.5),elec=(tbl(ELEC,n,25)+(noGas?gasv*0.8:0))*en;
+ const food=perAE(c.rg,'food',INF_F)*fF*AE, fun=(perAE(c.rg,'rest',INF_S)+perAE(c.rg,'fun',INF_S))*fS*AE;
+ const items=[
+  ...house(c,mine),
+  ['Alimentação',food,'','INE (gastos das famílias), ajustado',0.15],
+  ...(tr.pub>0?[['Passes de transporte',tr.pub,'','tarifário oficial',0]]:[]),
+  ...(nc>0?[[FUEL[S.fuel].n==='Elétrico'?'Carregamento':'Combustível',carFuel(c)*nc,'',c.isl?'preço regional estimado':'DGEG',0.1],['Carro: seguro, IUC, manutenção',carFix(c)*nc,'','estimativa',0.3]]:[]),
+  ['Eletricidade',elec,'',noGas?'ERSE, ajustado à casa (inclui fogão e água quente)':'ERSE, ajustado à casa',0.2],
+  ...(noGas?[]:[['Gás natural',gasv,'','ERSE',0.2]]),
+  ['Água, saneamento e lixo',waterOf(c,a+k),'',c.ws||'ERSAR',c.isl?0.35:c.ws?0.2:0.1],
+  ['Internet e telemóvel',35+10*(a-1),'','estimativa',0.25],
+  ['Lazer e restaurantes',fun,'','INE (gastos das famílias), ajustado',0.3]
+ ];
+ if(k)items.push(['Crianças: roupa, escola, saúde',90*k,'','estimativa',0.4]);
+ const total=items.reduce((s,i)=>s+i[1],0),sd=Math.sqrt(items.reduce((s,i)=>s+(i[1]*i[4])**2,0));
+ return {items,tr,total,lo:total-sd,hi:total+sd,rent:items[0][2]==='rent'?items[0][1]:0};
+}
+
+function trnUI(el,c){
+ if(!c){$(el).innerHTML='';return}
+ const t=tc(c),a=S.ppl+1,k=S.kids;
+ $(el).innerHTML=`<span class="lbl">Transporte ${em(c)}</span><div class="note" style="margin:0 0 8px">Quantas pessoas usam cada passe e quantos carros tem a casa. Podes combinar várias opções.</div><div class="tl">${NET[c.net].map((o,i)=>`<div class="trow ${t[i]?'on':''}"><div class="tn"><span>${o.n}</span><small>${o.car?'≈ '+Math.round(carFuel(c)+carFix(c))+' € por carro':o.p+' € por pessoa'+(o.fam&&a+k>=3?' · máx. 2 por casa (Família)':'')}</small>${t[i]?`<small class="td">${o.d}</small>`:''}</div><div class="step"><button type="button" data-c="${c.id}" data-i="${i}" data-d="-1" aria-label="Menos ${o.n}" ${t[i]?'':'disabled'}>−</button><output aria-live="polite">${t[i]}</output><button type="button" data-c="${c.id}" data-i="${i}" data-d="1" aria-label="Mais ${o.n}" ${t[i]>=a?'disabled':''}>+</button></div></div>`).join('')}</div>`;
+}
+
+function col(c,r,max){
+ return `<div><div class="cname">${c.n}</div><div class="big">${eur(r.total)}<small> /mês</small></div><div class="rng">Intervalo provável: ${eur(r.lo)} a ${eur(r.hi)}</div><div class="tmode">${r.tr.label}${S.kids?' · crianças viajam grátis':''}</div>${S.inc>0?`<div class="bal ${S.inc-r.total<0?'neg':''}">${S.inc-r.total>=0?'Sobram':'Faltam'} ${eur(Math.abs(S.inc-r.total))} por mês</div>`:''}
+ <div style="margin-top:12px">${r.items.map(i=>`<div class="row ${i[2]||''}"><span>${i[0]}<small class="tag">${i[3]}</small></span><div class="bar"><span style="width:${(i[1]/max*100).toFixed(1)}%"></span></div><b>${eur(i[1])}</b></div>`).join('')}</div></div>`;
+}
+
+function draw(typing){
+ const A=C.find(c=>c.id===S.a)||C[0],B=C.find(c=>c.id===S.b&&c.id!==A.id);
+ $('cityA').value=A.id;$('cityB').value=B?B.id:'';
+ if(document.activeElement!==$('qA')&&$('eA').hidden)$('qA').value=A.n;
+ if(document.activeElement!==$('qB')&&$('eB').hidden)$('qB').value=B?B.n:'';
+ [['ppl','ppl'],['kids','kids'],['gas','gas'],['ten','ten']].forEach(([el,k])=>$(el).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S[k])));
+ $('typ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S.typ));
+ {const od=odd(),n=$('areaN'),[lo,hi]=TR[S.typ];n.textContent=od?`Um ${TYP[S.typ][0]} com ${S.area} m² é pouco comum (o habitual é entre ${lo} e ${hi} m²). A renda é uma aproximação, com margem de erro maior.`:'Escolhe uma tipologia ou escreve a área exata.';n.classList.toggle('warn',od)}
+ if(!typing){$('area').value=S.area;$('inc').value=S.inc}
+ $('tCity').textContent=em(A);
+ drawMap(A,B);
+ trnUI('trnA',A);trnUI('trnB',B);
+ const anyCar=hasCar(A)||(B&&hasCar(B));
+ $('carBox').hidden=!anyCar;
+ if(anyCar){
+  const F=FUEL[S.fuel];
+  $('fuel').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S.fuel));
+  $('consL').textContent=`Consumo (${F.u}/100 km)`;
+  if(!typing){$('km').value=S.km;$('cons').value=S.cons}
+  const km=Math.round(S.km*DAYS);
+  $('carNote').textContent=`${km.toLocaleString('pt-PT')} km por mês × ${String(S.cons).replace('.',',')} ${F.u}/100 km × ${fuelP(A).toFixed(3).replace('.',',')} €/${F.u} = ${eur(carFuel(A))} de ${F.u==='kWh'?'eletricidade (carregamento em casa)':'combustível'}, mais cerca de ${Math.round(carFix(A))} € de seguro, IUC, manutenção e estacionamento ${em(A)}.`;
+ }
+ const ra=cost(A,true),rb=B?cost(B,false):null;
+ $('hvBox').hidden=S.ten===1;
+ $('hvL').textContent=S.ten===2?'Prestação do crédito (€/mês)':'A tua renda (opcional, €/mês)';
+ if(!typing)$('hv').value=S.ten===2?(S.loan||''):(S.rent||'');
+ $('hv').placeholder=S.ten===2?'Ex.: 650':'Estimativa: '+Math.round(pm2(A)*S.area)+' €';
+ $('hvN').textContent=S.ten===0?'Deixa vazio para usar a renda mediana do INE.':S.ten===2?'Soma também condomínio, seguro e IMI (estimativa).':'';
+ if(S.ten===1)$('hvN').textContent='';
+ const max=Math.max(...ra.items.map(i=>i[1]),...(rb?rb.items.map(i=>i[1]):[]));
+ $('out').innerHTML=col(A,ra,max)+(rb?col(B,rb,max):'');
+ if(rb){
+  const d=ra.total-rb.total;
+  $('verdict').textContent=Math.abs(d)<10?`${A.n} e ${B.n} custam praticamente o mesmo.`:
+   d>0?`Viver ${em(B)} poupa-te cerca de ${eur(d)} por mês (${eur(d*12)} por ano) face ${face(A)}.`
+      :`Viver ${em(A)} poupa-te cerca de ${eur(-d)} por mês (${eur(-d*12)} por ano) face ${face(B)}.`;
+ }else $('verdict').textContent='';
+ const area=S.area;
+ $('facts').innerHTML=`<span>Renda mediana: <strong>${pm2(A).toFixed(2).replace('.',',')} €/m²</strong> (mediana dos ${['T0 e T1','T0 e T1','T2','T3','T4 ou mais','T4 ou mais'][S.typ]} ${em(A)}) × ${area} m²</span>${S.inc>0?`${ra.rent>0?`<span>Taxa de esforço (${S.ten===2?'prestação':'renda'} ÷ rendimento): <strong>${Math.round(ra.rent/S.inc*100)}%</strong>${ra.rent/S.inc>1/3?' (acima de um terço, o limite habitualmente recomendado)':''}</span>`:''}`:''}${S.ten===0?`<span>Para a renda não passar de um terço do rendimento: <strong>${eur(ra.rent*3)}</strong> líquidos por mês</span>`:''}`;
+ const rm=Math.max(...C.map(pm2));
+ $('rArea').textContent=S.area;
+ $('rank').innerHTML=[...C].sort((x,y)=>pm2(y)-pm2(x)).map(c=>`<div class="row ${c.id===A.id||(B&&c.id===B.id)?'on':''}"><span>${c.n}</span><div class="bar"><span style="width:${(pm2(c)/rm*100).toFixed(1)}%"></span></div><b>${eur(pm2(c)*S.area)}</b></div>`).join('');
+ try{localStorage.setItem('cdv',JSON.stringify(S))}catch(e){}
+}
+draw();
+
+/* ---- link da simulação ---- */
+function enc(){const A=C.find(c=>c.id===S.a)||C[0],B=C.find(c=>c.id===S.b&&c.id!==A.id);
+ const t=c=>c?tc(c).join(''):'x';
+ return 'sim-'+[C.indexOf(A),B?C.indexOf(B):'x',S.area,S.ppl,S.kids,S.gas,S.inc,S.ten,S.ten===2?S.loan:S.rent,S.fuel,S.km,Math.round(S.cons*10),t(A),t(B),S.typ].join('-')}
+function dec(h){const m=/^#?sim-([0-9x-]+)$/.exec(h||'');if(!m)return false;const p=m[1].split('-');if(p.length<14)return false;
+ const n=i=>+p[i],A=C[n(0)];if(!A)return false;const B=p[1]==='x'?null:C[n(1)];
+ S.a=A.id;S.b=B?B.id:'';S.area=clamp(n(2)||55,15,500);S.ppl=clamp(n(3)|0,0,3);S.kids=clamp(n(4)|0,0,4);S.gas=n(5)?1:0;S.inc=Math.max(0,n(6)||0);
+ S.ten=[0,1,2].includes(n(7))?n(7):0;if(S.ten===2)S.loan=n(8)||0;else S.rent=n(8)||0;S.fuel=clamp(n(9)|0,0,3);S.km=Math.max(0,n(10)||0);S.cons=(n(11)||65)/10;
+ const st=(c,v)=>{if(c&&/^\d+$/.test(v))S.tc[c.id]=v.split('').map(Number)};st(A,p[12]);st(B,p[13]);
+ if(p[14]!=null&&TYP[n(14)])S.typ=n(14);else{const ti=TYP.findIndex(t=>t[1]===S.area);if(ti>=0)S.typ=ti}return true}
+const msg=t=>{$('shMsg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('shMsg').textContent='',4000)};
+$('bLink').addEventListener('click',async()=>{const h='#'+enc();try{history.replaceState(null,'',h)}catch(e){try{location.hash=h}catch(e2){}}
+ const url=location.href.split('#')[0]+h;
+ try{await navigator.clipboard.writeText(url);msg('Link copiado. Quem o abrir vê esta simulação.')}catch(e){msg('Não deu para copiar. O link está na barra de endereço.')}});
+addEventListener('hashchange',()=>{if(dec(location.hash))draw()});
+if(dec(location.hash))draw();
+
+/* ---- PDF ---- */
+const W1252={'€':128,'‚':130,'„':132,'…':133,'–':150,'—':151,'‘':145,'’':146,'“':147,'”':148,'•':149,'×':215,'÷':247};
+function wa(t){const o=[];for(const ch of String(t).normalize('NFC')){const c=ch.codePointAt(0);if(W1252[ch])o.push(W1252[ch]);else if(c<256)o.push(c);else if(c===8722)o.push(45);else if(c===160||c===8239)o.push(32);else o.push(63)}return o}
+const pstr=t=>wa(t).map(c=>c===40||c===41||c===92?'\\'+String.fromCharCode(c):c<32||c>126?'\\'+c.toString(8).padStart(3,'0'):String.fromCharCode(c)).join('');
+function makePdf(pages){ // pages: array of op strings
+ const objs=[];const add=s=>(objs.push(s),objs.length);
+ add('<< /Type /Catalog /Pages 2 0 R >>');add('');
+ add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+ add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const kids=[];pages.forEach(ops=>{const cs=add('<< /Length '+ops.length+' >>\nstream\n'+ops+'\nendstream');
+  kids.push(add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cs+' 0 R >>'))});
+ objs[1]='<< /Type /Pages /Kids ['+kids.map(k=>k+' 0 R').join(' ')+'] /Count '+kids.length+' >>';
+ let out='%PDF-1.4\n',off=[];objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ const x=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';
+ const b=new Uint8Array(out.length);for(let i=0;i<out.length;i++)b[i]=out.charCodeAt(i)&255;return b}
+function report(){
+ const A=C.find(c=>c.id===S.a)||C[0],B=C.find(c=>c.id===S.b&&c.id!==A.id),ra=cost(A,true),rb=B?cost(B,false):null;
+ const pages=[];let ops='',y=800;
+ const T=(x,yy,t,sz=10,b=0,rgb='0.1 0.1 0.15')=>{ops+=`BT ${rgb} rg /F${b?2:1} ${sz} Tf ${x} ${yy} Td (${pstr(t)}) Tj ET\n`};
+ const R=(x,yy,w,h,rgb)=>{ops+=`${rgb} rg ${x} ${yy} ${w} ${h} re f\n`};
+ const nl=h=>{y-=h;if(y<60){pages.push(ops);ops='';y=800}};
+ const wrap=(t,n)=>{const w=String(t).split(' '),L=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>n){L.push(l);l=x}else l=(l+' '+x).trim()});if(l)L.push(l);return L};
+ const ten=['arrendada','própria','com crédito'][S.ten];
+ R(0,812,595,30,'0.0 0.25 0.53');T(40,822,'Quanto custa viver '+em(A)+(B?' e '+em(B):''),14,1,'1 1 1');
+ T(40,792,`${S.ppl+1} adulto${S.ppl?'s':''}${S.kids?', '+S.kids+(S.kids>1?' crianças':' criança'):''} · casa ${ten}, ${TYP[S.typ][0]} de ${S.area} m² · ${S.gas||A.isl?'sem gás natural':'com gás natural'}${S.inc>0?' · rendimento '+eur(S.inc)+'/mês':''}`,9.5,0,'0.35 0.35 0.4');
+ T(40,778,'Simulação de '+new Date().toLocaleDateString('pt-PT')+'. Valores mensais estimados.',9,0,'0.45 0.45 0.5');
+ y=750;
+ const block=(c,r,label)=>{T(40,y,c.n+(c.isl?' ('+(c.isl==='acores'?'Açores':'Madeira')+')':''),13,1);T(555-wa(eur(r.total)+' /mês').length*6.2,y,eur(r.total)+' /mês',13,1,'0.0 0.25 0.53');nl(15);
+  T(40,y,'Intervalo provável: '+eur(r.lo)+' a '+eur(r.hi)+' · '+r.tr.label+(label?' · '+label:''),9,0,'0.4 0.4 0.45');nl(13);
+  if(S.inc>0){const d=S.inc-r.total;T(40,y,(d>=0?'Sobram ':'Faltam ')+eur(Math.abs(d))+' por mês',9.5,1,d>=0?'0.1 0.45 0.25':'0.75 0.15 0.1');nl(14)}
+  nl(4);r.items.forEach((it,i)=>{if(i%2===0)R(36,y-4,523,15,'0.95 0.96 0.98');T(42,y,it[0],10);T(260,y,it[3],8,0,'0.45 0.45 0.5');const v=eur(it[1]);T(553-wa(v).length*5.6,y,v,10,1);nl(15)});
+  nl(16)};
+ block(A,ra,'');if(rb)block(B,rb,S.ten?'renda mediana, para comparar':'');
+ const v=$('verdict').textContent;if(v){wrap(v,95).forEach(l=>{T(40,y,l,10.5,1,'0.0 0.25 0.53');nl(14)});nl(8)}
+ [...$('facts').querySelectorAll('span')].forEach(sp=>wrap('• '+sp.textContent,105).forEach(l=>{T(40,y,l,9);nl(12)}));
+ nl(10);wrap('Fontes: rendas INE (novos contratos), água ERSAR, energia ERSE, combustíveis DGEG e preços máximos regionais, gastos das famílias INE (IDEF). Internet, seguros e carro são estimativas. Os valores são indicativos.',115).forEach(l=>{T(40,y,l,8,0,'0.45 0.45 0.5');nl(11)});
+ pages.push(ops);return makePdf(pages)}
+(async()=>{let dl=null;const inClaude=!!(window.claude&&window.claude.use);
+ if(inClaude){try{dl=await window.claude.use('downloads')}catch(e){}if(!dl)return}
+ $('bPdf').hidden=false;
+ $('bPdf').addEventListener('click',async()=>{const A=C.find(c=>c.id===S.a)||C[0],name='custo-de-vida-'+A.id+'.pdf';
+  if(!dl){try{const u=URL.createObjectURL(new Blob([report()],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('PDF descarregado.')}catch(e){msg('Não foi possível criar o PDF aqui.')}return}
+  try{const r=await dl.save({filename:name,data:report()});if(r&&r.status==='saved')msg('PDF descarregado.')}
+  catch(e){const c=e&&e.code;msg(c==='declined'?'':c==='rate_limited'?'Espera um momento e tenta outra vez.':c==='host_unavailable'?'Abre a página num navegador ou computador para descarregar.':'Não foi possível criar o PDF aqui.')}})})();
+}
+</script>
+</body>
+</html>
