@@ -72,6 +72,7 @@ select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 
 .vd.ok{background:light-dark(#d6f2e1,#163d29);color:light-dark(#0e5a33,#8fe3b4)}
 .vd.no{background:light-dark(#fde0d8,#4a1c12);color:light-dark(#a3260f,#ffab94)}
 .vd.none{background:var(--sky);color:var(--ink);font-size:16px;font-weight:600}
+.cname+.big{margin-top:8px}
 .big{font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1}
 .big small{font-size:17px;font-weight:600;color:var(--mute)}
 .rng{font-size:14px;color:var(--mute);margin-top:6px}
@@ -742,14 +743,14 @@ function trnUI(el,c){
 }
 
 function verdictOf(r){
- const inc=S.inc;if(!(inc>0))return {k:'none',t:'Escreve quanto ganhas',why:'',need:0};
+ const inc=S.inc;if(!(inc>0))return {k:'none',t:'Escreve quanto ganhas',why:'Escreve quanto ganha a casa para saberes se chega.',need:0};
  const m=inc-r.total,eff=r.rent/inc,need=Math.ceil(r.total/50)*50;
  if(m<0)return {k:'no',t:'Não chega',why:`Faltam cerca de ${eur(-m)} por mês.`,need};
  return {k:'ok',t:'Sim, consegues',why:`Sobram cerca de ${eur(m)} por mês.`,need};
 }
 function ansCol(c,r,mine){
  const v=verdictOf(r),top=[...r.items].sort((x,y)=>y[1]-x[1]).slice(0,3),mx=top[0][1];
- return `<div><div class="cname">${c.n}${mine?'':' <span class="note">(comparação)</span>'}</div><div class="vd ${v.k}">${v.t}</div>
+ return `<div><div class="cname">${c.n}${mine?'':' <span class="note">(comparação)</span>'}</div>
  <div class="big">${eur(r.total)}<small> por mês</small></div><div class="rng">Entre ${eur(r.lo)} e ${eur(r.hi)}, conforme o estilo de vida</div>
  ${v.why?`<div class="why">${v.why}</div>`:''}
  <div class="top3" aria-label="As três maiores despesas">${top.map(i=>`<div class="row ${i[2]||''}"><span>${i[0]}</span><div class="bar"><span style="width:${(i[1]/mx*100).toFixed(1)}%"></span></div><b>${eur(i[1])}</b></div>`).join('')}</div>
