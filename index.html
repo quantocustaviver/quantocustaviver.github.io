@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quanto custa viver em</title>
-<meta name="claude:search" content="Calculadora que responde se consegues viver num dos 308 concelhos de Portugal com o teu rendimento: escreves a cidade, quanto ganha a casa e quem vive contigo, e recebes um veredito (sim, apertado ou não chega), o custo mensal e as maiores despesas, com comparação com outra cidade, opções para afinar e a lista de onde o rendimento chega. Visual azul azulejo sobre branco.">
+<meta name="claude:search" content="Calculadora que responde se consegues viver num dos 308 concelhos de Portugal com o teu rendimento: escreves a cidade, quanto ganha a casa e quem vive contigo, e recebes um veredito (sim ou não chega), o custo mensal e as maiores despesas, com comparação com outra cidade, opções para afinar e a lista de onde o rendimento chega. Visual azul azulejo sobre branco.">
 <meta name="description" content="Calculadora gratuita do custo de vida mensal nos 308 concelhos de Portugal, Açores e Madeira: renda (INE), alimentação, contas, transportes e carro. Compara duas cidades.">
 <meta property="og:title" content="Quanto custa viver em… Portugal">
 <meta property="og:description" content="Custo de vida mensal nos 308 concelhos de Portugal, com rendas reais do INE. Compara duas cidades.">
@@ -70,7 +70,6 @@ select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 
 .cname{font-weight:600;font-size:18px}
 .vd{display:inline-block;margin:8px 0 10px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:clamp(20px,2.6vw,26px);line-height:1.2}
 .vd.ok{background:light-dark(#d6f2e1,#163d29);color:light-dark(#0e5a33,#8fe3b4)}
-.vd.tight{background:#ffd84a;color:#14161a}
 .vd.no{background:light-dark(#fde0d8,#4a1c12);color:light-dark(#a3260f,#ffab94)}
 .vd.none{background:var(--sky);color:var(--ink);font-size:16px;font-weight:600}
 .big{font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1}
@@ -173,7 +172,6 @@ details.more>summary small{font-weight:400;font-size:14px;color:var(--mute)}
 .wl .on{font-weight:700}
 .pill{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .pill.ok{background:light-dark(#d6f2e1,#163d29);color:light-dark(#0e5a33,#8fe3b4)}
-.pill.tight{background:#ffd84a;color:#14161a}
 .pill.no{background:light-dark(#fde0d8,#4a1c12);color:light-dark(#a3260f,#ffab94)}
 #wMore{margin-top:12px;font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 #wList.all{max-height:520px;overflow-y:auto;padding-right:6px}
@@ -745,10 +743,8 @@ function trnUI(el,c){
 
 function verdictOf(r){
  const inc=S.inc;if(!(inc>0))return {k:'none',t:'Escreve quanto ganhas',why:'',need:0};
- const m=inc-r.total,eff=r.rent/inc,need=Math.ceil(Math.max(r.total/0.9,r.rent/0.4)/50)*50;
+ const m=inc-r.total,eff=r.rent/inc,need=Math.ceil(r.total/50)*50;
  if(m<0)return {k:'no',t:'Não chega',why:`Faltam cerca de ${eur(-m)} por mês.`,need};
- if(eff>0.4)return {k:'tight',t:'Fica apertado',why:`Sobram ${eur(m)} por mês.`,need};
- if(m<0.1*inc)return {k:'tight',t:'Fica apertado',why:`Sobram ${eur(m)} por mês.`,need};
  return {k:'ok',t:'Sim, consegues',why:`Sobram cerca de ${eur(m)} por mês.`,need};
 }
 function ansCol(c,r,mine){
@@ -757,7 +753,7 @@ function ansCol(c,r,mine){
  <div class="big">${eur(r.total)}<small> por mês</small></div><div class="rng">Entre ${eur(r.lo)} e ${eur(r.hi)}, conforme o estilo de vida</div>
  ${v.why?`<div class="why">${v.why}</div>`:''}
  <div class="top3" aria-label="As três maiores despesas">${top.map(i=>`<div class="row ${i[2]||''}"><span>${i[0]}</span><div class="bar"><span style="width:${(i[1]/mx*100).toFixed(1)}%"></span></div><b>${eur(i[1])}</b></div>`).join('')}</div>
- ${v.k==='no'||v.k==='tight'?`<div class="need">Para viver aqui com folga: cerca de <strong>${eur(v.need)}</strong> líquidos por mês.</div>`:''}</div>`;
+ ${v.k==='no'?`<div class="need">Para viver aqui precisarias de cerca de <strong>${eur(v.need)}</strong> líquidos por mês.</div>`:''}</div>`;
 }
 function rowsCol(c,r,max){
  return `<div><div class="cname">${c.n}</div><div class="tmode">${r.tr.label}</div><div style="margin-top:10px">${r.items.map(i=>`<div class="row ${i[2]||''}"><span>${i[0]}<small class="tag">${i[3]}</small></span><div class="bar"><span style="width:${(i[1]/max*100).toFixed(1)}%"></span></div><b>${eur(i[1])}</b></div>`).join('')}</div><div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span><strong>Total</strong></span><span></span><b>${eur(r.total)}</b></div></div>`;
@@ -774,7 +770,7 @@ function where(A,B){
  L.sort((x,y)=>x.r.total-y.r.total);
  const n=k=>L.filter(x=>x.v.k===k).length;
  const who=hhIdx()>=0?HH[hhIdx()][0].toLowerCase():hhTxt();
- $('wLead').innerHTML=inc?`Com <strong>${eur(S.inc)}</strong> por mês (${who}), vives com folga em <strong>${n('ok')}</strong> concelhos, apertado em <strong>${n('tight')}</strong> e não chega em <strong>${n('no')}</strong>. Os mais baratos primeiro:`:`Escreve quanto ganhas para ver onde chega. Os concelhos mais baratos primeiro:`;
+ $('wLead').innerHTML=inc?`Com <strong>${eur(S.inc)}</strong> por mês (${who}), consegues viver em <strong>${n('ok')}</strong> concelhos e não chega em <strong>${n('no')}</strong>. Os mais baratos primeiro:`:`Escreve quanto ganhas para ver onde chega. Os concelhos mais baratos primeiro:`;
  const show=wAll?L:L.slice(0,10);
  $('wList').classList.toggle('all',wAll);
  $('wList').innerHTML=show.map(x=>`<button type="button" class="row ${x.c.id===A.id||(B&&x.c.id===B.id)?'on':''}" data-id="${x.c.id}"><span>${x.c.n}</span>${inc?`<span class="pill ${x.v.k}">${x.v.t}</span>`:'<span></span>'}<b>${eur(x.r.total)}</b></button>`).join('');
