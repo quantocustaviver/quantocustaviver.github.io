@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quanto custa viver em</title>
-<meta name="claude:search" content="Calculadora do custo de vida mensal nos 308 concelhos de Portugal, do Minho ao Algarve, Açores e Madeira. Pesquisa ou escolhe a cidade, a tipologia ou a área da casa em m², o número de adultos e crianças, o rendimento líquido e os passes de transporte de cada cidade ou o custo do carro pelo combustível e quilómetros, e vê a renda, a alimentação, as contas e o total, com comparação lado a lado entre duas cidades. Visual azul azulejo sobre branco, com barras horizontais.">
+<meta name="claude:search" content="Calculadora que responde se consegues viver num dos 308 concelhos de Portugal com o teu rendimento: escreves a cidade, quanto ganha a casa e quem vive contigo, e recebes um veredito (sim, apertado ou não chega), o custo mensal e as maiores despesas, com comparação com outra cidade, opções para afinar e a lista de onde o rendimento chega. Visual azul azulejo sobre branco.">
 <meta name="description" content="Calculadora gratuita do custo de vida mensal nos 308 concelhos de Portugal, Açores e Madeira: renda (INE), alimentação, contas, transportes e carro. Compara duas cidades.">
 <meta property="og:title" content="Quanto custa viver em… Portugal">
 <meta property="og:description" content="Custo de vida mensal nos 308 concelhos de Portugal, com rendas reais do INE. Compara duas cidades.">
@@ -30,50 +30,25 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
 <body>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,4vw,48px);align-items:center}
-.hint{font-size:14px;color:#c9d7f7;margin-top:14px}
-.map{margin:0;height:clamp(250px,40vw,470px);aspect-ratio:1070/1020}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.map{height:auto;width:min(100%,380px);justify-self:center}}
-.map svg{height:100%;width:100%;overflow:visible}
-.map path{fill:rgba(255,255,255,.13);stroke:rgba(255,255,255,.6);stroke-width:1.3;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
-.map path:hover{fill:rgba(255,255,255,.3)}
-.map path.b{fill:#ff6a3d}
-.map path.a{fill:#ffd84a}
-.map circle{fill:#0f1a2e;stroke:#fff;stroke-width:5}
-.map text{fill:#fff;font:700 46px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:#0f1a2e;stroke-width:10px;stroke-linejoin:round;pointer-events:none}
-.note.warn{color:#b4461f;font-weight:600}
-.map circle{pointer-events:none}.map line.ld{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:4 5}
-.map .ibox{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.35);stroke-width:2;stroke-dasharray:8 8}
-.map text.ilbl{font-size:34px;font-weight:600;fill:rgba(255,255,255,.85);stroke-width:0}
-.map path.isl{stroke-width:2;fill:rgba(255,255,255,.4)}.map path.isl.a{fill:#ffd84a;stroke:#ffd84a}.map path.isl.b{fill:#ff6a3d;stroke:#ff6a3d}.map text.inm{font-size:24px;font-weight:600;fill:rgba(255,255,255,.75);stroke-width:0}.map path.isl.no{cursor:default;pointer-events:none;opacity:.6}
-header.band{background:var(--blue);color:#fff;padding-bottom:clamp(90px,10vw,120px)}
-header h1{font-size:clamp(34px,5.4vw,52px)}
+header.band{background:var(--blue);color:#fff;padding-bottom:clamp(96px,11vw,128px)}
+header h1{font-size:clamp(34px,5.4vw,54px)}
 header p{max-width:60ch;margin:12px 0 0;color:#dbe5fb}
 .tiles{display:flex;gap:6px;margin-bottom:18px}
 .tiles i{width:22px;height:22px;background:#fff;opacity:.9;border-radius:3px;background-image:radial-gradient(circle at 50% 50%,var(--blue) 0 4px,transparent 5px),linear-gradient(45deg,transparent 46%,var(--blue) 47% 53%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--blue) 47% 53%,transparent 54%)}
-.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(0,0,0,.18)}
-.share button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
-.share button:hover{background:rgba(0,0,0,.05)}
-.share #shMsg{font-size:13px;opacity:.75}
 </style>
 <header class="band">
- <div class="wrap hero">
-  <div class="htxt">
+ <div class="wrap">
   <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <h1>Quanto custa viver <span id="tCity">em Lisboa</span>?</h1>
-  <p>Estimativa do custo mensal nos 308 concelhos de Portugal, do Minho ao Algarve, Açores e Madeira, com rendas reais de novos contratos (INE). Ajusta à tua vida e compara dois concelhos.</p>
- <p class="hint">Clica num distrito ou numa ilha do mapa para ver a sua capital, ou pesquisa qualquer concelho em baixo.</p>
-  </div>
-  <figure class="map"><svg id="map" viewBox="-560 -10 1070 1020" role="img" aria-label="Mapa de Portugal dividido em distritos, com os Açores e a Madeira, e o concelho escolhido assinalado"></svg></figure>
+  <h1>Consigo viver <span id="tCity">em Lisboa</span>?</h1>
+  <p>Diz-nos onde, quanto ganhas e quem vive contigo. A resposta usa rendas reais de novos contratos (INE) nos 308 concelhos de Portugal.</p>
  </div>
-
 </header>
 
 <style>
-main{margin-top:clamp(-110px,-9vw,-80px)}
-.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,30,80,.45)}
-@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
-form{background:var(--sky);padding:22px;display:grid;gap:16px;align-content:start}
+main{margin-top:clamp(-116px,-10vw,-88px)}
+.calc{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(10,30,80,.45)}
+.ask{background:var(--sky);padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-items:start}
+.ask .hh{grid-column:1/-1}
 .pick{position:relative}
 .pick input[aria-invalid=true]{border-color:#c0321a;outline-color:#c0321a}
 .err{margin-top:6px;font-size:14px;color:light-dark(#c0321a,#ff8a6b);font-weight:600}
@@ -88,9 +63,47 @@ select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 
 .seg button{flex:1 1 auto;min-height:44px;padding:6px 10px;font:inherit;font-size:15px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.seg.v{flex-direction:column}.seg.v button{display:flex;justify-content:space-between;gap:10px;text-align:left}
+.note{font-size:13px;color:var(--mute)}
+.note.warn{color:light-dark(#b4461f,#ff9b78);font-weight:600}
+.res{padding:clamp(18px,3vw,30px);display:grid;gap:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+.cname{font-weight:600;font-size:18px}
+.vd{display:inline-block;margin:8px 0 10px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:clamp(20px,2.6vw,26px);line-height:1.2}
+.vd.ok{background:light-dark(#d6f2e1,#163d29);color:light-dark(#0e5a33,#8fe3b4)}
+.vd.tight{background:#ffd84a;color:#14161a}
+.vd.no{background:light-dark(#fde0d8,#4a1c12);color:light-dark(#a3260f,#ffab94)}
+.vd.none{background:var(--sky);color:var(--ink);font-size:16px;font-weight:600}
+.big{font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1}
+.big small{font-size:17px;font-weight:600;color:var(--mute)}
+.rng{font-size:14px;color:var(--mute);margin-top:6px}
+.why{margin-top:8px;font-weight:600}
+.top3{margin-top:14px}
+.need{margin-top:10px;font-size:15px}
+.row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.bar{height:12px;background:var(--sky);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue);border-radius:6px}
+.row.rent .bar span{background:var(--acc)}
+.verdict{background:var(--sky);border-radius:10px;padding:12px 16px;font-weight:600}
+.verdict:empty{display:none}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.share button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.share button:hover{background:var(--sky)}
+.share #shMsg{font-size:14px;color:var(--mute)}
+details.more{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+details.more>summary{cursor:pointer;list-style:none;min-height:56px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'+';display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:20px;font-weight:800}
+details.more[open]>summary::before{content:'−'}
+details.more>summary small{font-weight:400;font-size:14px;color:var(--mute)}
+@media(max-width:600px){details.more>summary small{display:none}}
+.inner{padding:0 18px 20px;display:grid;gap:22px}
+.tune{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.tune fieldset{border:0;margin:0;padding:0;display:grid;gap:14px;align-content:start}
+.tune legend{font-weight:800;font-size:16px;padding:0;margin-bottom:8px}
 .cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
-#carBox .note,.tl{display:grid;gap:6px}
+.tl{display:grid;gap:6px}
 .trow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .trow.on{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
 .tn{display:grid;gap:2px}.tn small{font-size:13px;color:var(--mute)}.tn .td{line-height:1.35}
@@ -98,67 +111,96 @@ select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 
 .step button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--sky);color:var(--ink);font:600 20px/1 Archivo,system-ui,sans-serif;cursor:pointer}
 .step button:disabled{opacity:.35;cursor:default}
 .step output{min-width:1.6em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.trn .note{margin-top:6px}
 .tmode{font-size:13px;color:var(--mute);margin-top:4px}
-.res{padding:clamp(18px,3vw,30px);display:grid;gap:18px;align-content:start}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.big{font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1}
-.big small{font-size:18px;font-weight:600;color:var(--mute)}
-.cname{font-weight:600;font-size:18px;margin-bottom:6px}
-.rng{font-size:14px;color:var(--mute);margin-top:4px}
-.tag{display:block;font-size:13px;color:var(--mute);line-height:1.3}
-.row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;padding:4px 0}
-.row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.bar{height:12px;background:var(--sky);border-radius:6px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--blue);border-radius:6px}
-.row.rent .bar span{background:var(--acc)}
-.bal{margin-top:8px;font-weight:600;color:light-dark(#1a7a4a,#5fd39a)}.bal.neg{color:light-dark(#c0321a,#ff8a6b)}
-.verdict{background:#ffd84a;color:#14161a;border-radius:10px;padding:12px 16px;font-weight:600}
-.verdict:empty{display:none}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute)}
 .facts strong{color:var(--ink)}
 </style>
 <main class="band" style="padding-top:0">
  <div class="wrap">
   <div class="calc">
-   <form id="f" onsubmit="return false">
-    <div class="pick"><label for="qA">Cidade</label><input id="qA" type="search" placeholder="Pesquisar concelho ou cidade…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sA" aria-autocomplete="list"><ul id="sA" class="sug" role="listbox" hidden></ul><div class="err" id="eA" role="alert" hidden></div><select id="cityA" hidden aria-hidden="true" tabindex="-1"></select></div>
-    <div class="pick"><label for="qB">Comparar com</label><input id="qB" type="search" placeholder="Opcional: pesquisar concelho ou cidade…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sB" aria-autocomplete="list"><ul id="sB" class="sug" role="listbox" hidden></ul><div class="err" id="eB" role="alert" hidden></div><select id="cityB" hidden aria-hidden="true" tabindex="-1"></select></div>
-    <div><span class="lbl">A casa é</span><div class="seg" id="ten"></div>
-     <div id="hvBox" style="margin-top:10px"><label for="hv" id="hvL">A tua renda (opcional, €/mês)</label><input id="hv" type="number" min="0" max="20000" step="10" inputmode="numeric"><div class="note" id="hvN" style="margin-top:4px"></div></div></div>
-    <div><span class="lbl">Tipologia</span><div class="seg" id="typ"></div></div>
-    <div><label for="area">Área (m²)</label><input id="area" type="number" min="15" max="500" step="1" inputmode="numeric"><div class="note" id="areaN" style="margin-top:4px">Escolhe uma tipologia ou escreve a área exata.</div></div>
-    <div><span class="lbl">Adultos em casa</span><div class="seg" id="ppl"></div></div>
-    <div><span class="lbl">Crianças em casa</span><div class="seg" id="kids"></div></div>
-    <div><span class="lbl">Gás natural em casa</span><div class="seg" id="gas"></div><div class="note" style="margin-top:4px">Sem gás natural, o fogão e a água quente passam para a fatura da luz. Nas ilhas não há gás natural canalizado.</div></div>
-    <div><label for="inc">Rendimento líquido mensal da casa (€)</label><input id="inc" type="number" min="0" max="50000" step="50" inputmode="numeric"><div class="note" style="margin-top:4px">Soma dos salários líquidos de todos os adultos. Os gastos com comida, restaurantes, lazer e energia ajustam-se a este valor.</div></div>
-    <div class="trn" id="trnA"></div>
-    <div class="trn" id="trnB"></div>
-    <div id="carBox" hidden><span class="lbl">O teu carro</span><div class="seg" id="fuel"></div>
-     <div class="cg"><div><label for="km">Km por dia</label><input id="km" type="number" min="0" max="500" step="1" inputmode="numeric"></div><div><label for="cons" id="consL">Consumo (L/100 km)</label><input id="cons" type="number" min="1" max="40" step="0.1" inputmode="decimal"></div></div>
-     <div class="note" id="carNote"></div></div>
+   <form class="ask" id="f" onsubmit="return false" aria-label="A tua pergunta">
+    <div class="pick"><label for="qA">Onde queres viver?</label><input id="qA" type="search" placeholder="Pesquisar concelho ou cidade…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sA" aria-autocomplete="list"><ul id="sA" class="sug" role="listbox" hidden></ul><div class="err" id="eA" role="alert" hidden></div><select id="cityA" hidden aria-hidden="true" tabindex="-1"></select></div>
+    <div><label for="inc">Quanto ganha a casa? (€/mês)</label><input id="inc" type="number" min="0" max="50000" step="50" inputmode="numeric" placeholder="Líquido, ex.: 1500"></div>
+    <div class="pick"><label for="qB">Comparar com <span style="font-weight:400;color:var(--mute)">(opcional)</span></label><input id="qB" type="search" placeholder="Outra cidade…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sB" aria-autocomplete="list"><ul id="sB" class="sug" role="listbox" hidden></ul><div class="err" id="eB" role="alert" hidden></div><select id="cityB" hidden aria-hidden="true" tabindex="-1"></select></div>
+    <div class="hh"><span class="lbl" id="hhL">Quem vive contigo?</span><div class="seg" id="hh" role="group" aria-labelledby="hhL"></div><div class="note" id="hhN" style="margin-top:6px"></div></div>
    </form>
-   <section class="res" aria-live="polite">
+   <section class="res" id="ans" aria-live="polite" aria-label="A resposta">
     <div class="cols" id="out"></div>
     <div class="verdict" id="verdict"></div>
-    <div class="facts" id="facts"></div>
-    <div class="share"><button type="button" id="bLink">Copiar link da simulação</button><button type="button" id="bPdf" hidden>Descarregar PDF</button><span id="shMsg" role="status" aria-live="polite"></span></div>
+    <div class="share"><button type="button" id="bLink">Copiar link</button><button type="button" id="bPdf" hidden>Descarregar PDF</button><span id="shMsg" role="status" aria-live="polite"></span></div>
+
+    <details class="more" id="dTune">
+     <summary>Afinar o cálculo <small>casa, família, transporte e energia</small></summary>
+     <div class="inner tune">
+      <fieldset><legend>Casa</legend>
+       <div><span class="lbl" id="tenL">A casa é</span><div class="seg" id="ten" role="group" aria-labelledby="tenL"></div>
+        <div id="hvBox" style="margin-top:10px"><label for="hv" id="hvL">A tua renda (opcional, €/mês)</label><input id="hv" type="number" min="0" max="20000" step="10" inputmode="numeric"><div class="note" id="hvN" style="margin-top:4px"></div></div></div>
+       <div><span class="lbl" id="typL">Tipologia</span><div class="seg" id="typ" role="group" aria-labelledby="typL"></div></div>
+       <div><label for="area">Área (m²)</label><input id="area" type="number" min="15" max="500" step="1" inputmode="numeric"><div class="note" id="areaN" style="margin-top:4px"></div></div>
+      </fieldset>
+      <fieldset><legend>Família e energia</legend>
+       <div><span class="lbl" id="pplL">Adultos em casa</span><div class="seg" id="ppl" role="group" aria-labelledby="pplL"></div></div>
+       <div><span class="lbl" id="kidsL">Crianças em casa</span><div class="seg" id="kids" role="group" aria-labelledby="kidsL"></div></div>
+       <div><span class="lbl" id="gasL">Gás natural em casa</span><div class="seg" id="gas" role="group" aria-labelledby="gasL"></div><div class="note" style="margin-top:4px">Sem gás, o fogão e a água quente passam para a luz. Nas ilhas não há gás natural canalizado.</div></div>
+      </fieldset>
+      <fieldset><legend>Transporte</legend>
+       <div class="trn" id="trnA"></div>
+       <div class="trn" id="trnB"></div>
+       <div id="carBox" hidden><span class="lbl" id="fuelL">O teu carro</span><div class="seg" id="fuel" role="group" aria-labelledby="fuelL"></div>
+        <div class="cg"><div><label for="km">Km por dia</label><input id="km" type="number" min="0" max="500" step="1" inputmode="numeric"></div><div><label for="cons" id="consL">Consumo (L/100 km)</label><input id="cons" type="number" min="1" max="40" step="0.1" inputmode="decimal"></div></div>
+        <div class="note" id="carNote"></div></div>
+      </fieldset>
+     </div>
+    </details>
+
+    <details class="more" id="dAll">
+     <summary>Ver todas as despesas <small>linha a linha, com a origem de cada valor</small></summary>
+     <div class="inner"><div class="cols" id="rows"></div><div class="facts" id="facts"></div></div>
+    </details>
    </section>
   </div>
  </div>
 </main>
 
 <style>
-.rank .row{grid-template-columns:12em minmax(0,1fr) 6em}
-#rank{max-height:560px;overflow-y:auto;padding-right:6px}
-.rank .row.on{font-weight:700}
-.rank .row.on .bar span{background:var(--acc)}
+.where .wgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.where .wgrid{grid-template-columns:minmax(0,1fr)}}
+.where p.lead{margin:0 0 16px;max-width:60ch}
+.wl{display:grid;gap:2px}
+.wl .row{grid-template-columns:minmax(0,1fr) auto 5em;padding:0}
+.wl button.row{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);min-height:44px;cursor:pointer;text-align:left;width:100%}
+.wl button.row:hover{background:var(--sky)}
+.wl .on{font-weight:700}
+.pill{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:light-dark(#d6f2e1,#163d29);color:light-dark(#0e5a33,#8fe3b4)}
+.pill.tight{background:#ffd84a;color:#14161a}
+.pill.no{background:light-dark(#fde0d8,#4a1c12);color:light-dark(#a3260f,#ffab94)}
+#wMore{margin-top:12px;font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+#wList.all{max-height:520px;overflow-y:auto;padding-right:6px}
+.mapbox{background:var(--blue);border-radius:14px;padding:16px}
+.map{margin:0;height:clamp(300px,36vw,440px);aspect-ratio:1070/1020}
+@media(max-width:820px){.map{height:auto;width:100%}}
+.map svg{height:100%;width:100%;overflow:visible}
+.map path{fill:rgba(255,255,255,.13);stroke:rgba(255,255,255,.6);stroke-width:1.3;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
+.map path:hover{fill:rgba(255,255,255,.3)}
+.map path.b{fill:#ff6a3d}
+.map path.a{fill:#ffd84a}
+.map circle{fill:#0f1a2e;stroke:#fff;stroke-width:5;pointer-events:none}
+.map text{fill:#fff;font:700 46px Archivo,system-ui,sans-serif;paint-order:stroke;stroke:#0f1a2e;stroke-width:10px;stroke-linejoin:round;pointer-events:none}
+.map line.ld{stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:4 5}
+.map .ibox{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.35);stroke-width:2;stroke-dasharray:8 8}
+.map text.ilbl{font-size:34px;font-weight:600;fill:rgba(255,255,255,.85);stroke-width:0}
+.map path.isl{stroke-width:2;fill:rgba(255,255,255,.4)}.map path.isl.a{fill:#ffd84a;stroke:#ffd84a}.map path.isl.b{fill:#ff6a3d;stroke:#ff6a3d}.map text.inm{font-size:24px;font-weight:600;fill:rgba(255,255,255,.75);stroke-width:0}.map path.isl.no{cursor:default;pointer-events:none;opacity:.6}
+.maphint{color:#dbe5fb;font-size:14px;margin:10px 0 0;max-width:36ch}
 </style>
-<section class="band rank">
+<section class="band where" aria-labelledby="wH">
  <div class="wrap">
-  <h2>Renda de uma casa de <span id="rArea">55</span> m² em cada cidade</h2>
-  <p class="note" style="margin:0 0 14px">Renda por m² estimada para esta área a partir das medianas do INE por tipologia, vezes a área. Metade dos contratos ficou abaixo deste valor, metade acima.</p>
-  <div id="rank"></div>
+  <h2 id="wH">Onde consegues viver com este rendimento?</h2>
+  <p class="lead" id="wLead"></p>
+  <div class="wgrid">
+   <div><div class="wl" id="wList"></div><button type="button" id="wMore">Ver os 308 concelhos</button></div>
+   <div class="mapbox"><figure class="map"><svg id="map" viewBox="-560 -10 1070 1020" role="img" aria-label="Mapa de Portugal dividido em distritos, com os Açores e a Madeira, e o concelho escolhido assinalado"></svg></figure><p class="maphint">Toca num distrito ou numa ilha para ver a sua capital.</p></div>
+  </div>
  </div>
 </section>
 
@@ -169,11 +211,15 @@ select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 
 .src a{color:var(--blue)}
 :root[data-theme=dark] .src a{color:#9db9f2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .src a{color:#9db9f2}}
+footer{padding:20px max(5vw,16px) 36px;font-size:14px;color:var(--mute)}
+footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 </style>
-<section class="band src">
+<section class="band src" aria-labelledby="sH">
  <div class="wrap">
-  <h2>De onde vêm os números</h2>
-  <ul>
+  <details class="more">
+   <summary><span id="sH">De onde vêm os números</span> <small>INE, ERSAR, ERSE, DGEG e estimativas</small></summary>
+   <div class="inner">
+<ul>
    <li><strong>Rendas</strong>: renda mediana por m² dos novos contratos de arrendamento, por concelho e por tipologia, tirada diretamente da base de dados do INE (indicador 0014706, <a href="https://www.ine.pt">Estatísticas de Rendas da Habitação ao Nível Local</a>, 2.º trimestre de 2026, publicado a 29 de setembro de 2026). O preço por m² muda com o tamanho da casa: as casas pequenas são mais caras por m² do que as grandes. Por isso a calculadora usa o preço por m² da tipologia que escolheres (T0 e T1 juntos, T2, T3, e T4 ou mais, que inclui o T5) e multiplica-o pela área que escreveres. Um T1 de 90 m² usa o m² dos T0–T1; um T3 de 70 m² usa o m² dos T3. Em Loures e Matosinhos, a renda mediana das casas T4 ou mais (7,74 e 7,27 €/m²) dá uma renda total mais baixa do que a de um T3, provavelmente porque há poucos contratos dessas casas; aí a calculadora mantém pelo menos a renda de um T3. Metade dos contratos ficou abaixo destes valores, metade acima. Nos concelhos com menos de 100 mil habitantes, o INE não publica a renda por tipologia nem por trimestre: a calculadora usa a renda mediana dos últimos 12 meses até junho de 2026 (indicador 0014696) e reparte-a pelas tipologias com as proporções médias dos grandes concelhos do Norte ou, mais a sul, com as da própria sub-região publicadas pelo INE (Região de Aveiro, de Coimbra, de Leiria, Viseu Dão Lafões, Oeste, Médio Tejo, Lezíria do Tejo, Grande Lisboa, Península de Setúbal, as quatro sub-regiões do Alentejo e o Algarve; as Beiras usam as de Viseu Dão Lafões). Onde o INE não publica valor para o concelho (poucos contratos), usa a mediana dos concelhos vizinhos da mesma sub-região que têm valor, o que é menos fiável. Cada linha de renda diz qual destes casos se aplica.</li>
    <li><strong>Transportes</strong>: cada cidade mostra os passes da sua rede. Navegante (Área Metropolitana de Lisboa) e Andante (Área Metropolitana do Porto): municipal 30 €, metropolitano 40 €; com o passe Família, uma casa com 3 ou mais pessoas paga no máximo dois passes do mesmo tipo. Podes combinar opções: por exemplo, uma pessoa com passe e outra de carro. Braga, autocarros TUB para residentes: 12 € (1 zona) ou 24 € (2 zonas), em vigor desde março de 2026; a Câmara propôs nova descida de 25% para 2027. <a href="https://www.cp.pt">Passe Ferroviário Verde</a> da CP: 20 € por 30 dias, válido em todos os comboios da CP (incluindo os urbanos de Lisboa e Porto desde 27 de setembro de 2026) e no Intercidades em 2.ª classe com reserva; não inclui Alfa Pendular. Crianças até 12 anos viajam grátis nas áreas metropolitanas de Lisboa e Porto, e há passe gratuito para jovens até 23 anos, por isso a calculadora não soma transporte para as crianças. Carro: combustível = km por dia × 30 dias × consumo × preço. Preços médios da <a href="https://precoscombustiveis.dgeg.gov.pt">DGEG</a> a 11 de dezembro de 2026: gasolina 95 simples 1,845 €/L, gasóleo simples 1,980 €/L, GPL auto 1,036 €/L (semana de 7 a 13 de dezembro). Elétrico: 0,20 €/kWh, perto do preço médio da eletricidade doméstica (ERSE), a carregar em casa. Consumos sugeridos (podes alterá-los): gasolina 6,5 L, gasóleo 5,5 L, GPL 8 L e elétrico 16 kWh por 100 km. Custos fixos estimados por carro: cerca de 120 € por mês (95 € no elétrico) para seguro, IUC, manutenção e estacionamento, sem prestação. O número de carros é o que indicares; todos fazem os mesmos quilómetros por dia. Os 17 concelhos da Área Metropolitana do Porto têm o Andante. Fora das áreas metropolitanas e de Braga (incluindo Coimbra, Leiria, Viseu e Santarém), cada concelho tem a sua rede local; a calculadora mostra um passe de autocarro local estimado em 30 € por mês, além do Passe Ferroviário Verde e do carro.</li>
    <li><strong>Água, saneamento e lixo</strong>: fatura de cada concelho para um consumo de referência de 10 m³ por mês, com IVA e taxas, segundo o mapa de encargos tarifários da <a href="https://www.ersar.pt/pt_consumidor_tarifas-dos-servicos_encargos-tarifarios.html">ERSAR</a> (valores provisórios de 2026): Lisboa 26,32 €, Porto 27,90 €, Braga 27,57 €, Matosinhos 31,49 €, Almada 32,75 €, Oeiras 36,78 €, Sintra 38,30 €, Cascais 39,29 €, Vila Nova de Gaia 40,11 € e Loures 43,72 € (média do continente: 34,65 €). A calculadora ajusta ao tamanho da casa: conta cerca de 3,3 m³ por pessoa por mês e assume que perto de metade da fatura é fixa. Os restantes concelhos usam o valor do mesmo mapa (onde há mais de uma entidade gestora no concelho, como em Grândola, Santiago do Cacém ou Loulé, a média delas); onde a ERSAR não tem a parcela de um serviço (marcado como não reportado), a calculadora usa a média dessa parcela nos concelhos da mesma sub-região e assinala a linha como parte estimada.</li>
@@ -187,9 +233,13 @@ select,input{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 
 <li><strong>Mapa</strong>: limites dos 18 distritos de Portugal continental a partir do ficheiro aberto do projeto click_that_hood (Code for America), simplificados para a página. Desenho próprio.</li>
    <li>Os valores são aproximados e servem para comparar cidades, não para planear ao cêntimo. Última atualização: dezembro de 2026.</li>
   </ul>
-  <p class="note" style="margin-top:22px">Calculadora gratuita · <a href="politica-de-privacidade.html">Política de privacidade</a><span id="ckW" hidden> · <a href="#" id="ckL">Definições de cookies</a></span></p>
+   </div>
+  </details>
  </div>
 </section>
+<footer>
+ <div class="wrap">Calculadora gratuita · <a href="politica-de-privacidade.html">Política de privacidade</a><span id="ckW" hidden> · <a href="#" id="ckL">Definições de cookies</a></span></div>
+</footer>
 
 <script>
 {
@@ -558,6 +608,11 @@ seg('ppl',[['1'],['2'],['3'],['4']],'ppl');
 seg('kids',[['0'],['1'],['2'],['3'],['4']],'kids');
 seg('gas',[['Sim'],['Não, tudo elétrico']],'gas');
 seg('ten',[['Arrendada'],['Própria'],['Com crédito']],'ten');
+const HH=[['Só eu',0,0,1],['Casal',1,0,1],['Casal + 1 filho',1,1,2],['Casal + 2 filhos',1,2,3]];
+$('hh').innerHTML=HH.map((h,i)=>`<button type="button" data-i="${i}">${h[0]}</button>`).join('');
+$('hh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=HH[+b.dataset.i];S.ppl=h[1];S.kids=h[2];S.typ=h[3];S.area=TYP[h[3]][1];draw()});
+const hhIdx=()=>HH.findIndex(h=>h[1]===S.ppl&&h[2]===S.kids);
+const hhTxt=()=>{const a=S.ppl+1,k=S.kids;return `${a} ${a>1?'adultos':'adulto'}${k?` e ${k} ${k>1?'crianças':'criança'}`:''}`};
 $('hv').addEventListener('input',e=>{const v=+e.target.value;if(e.target.value===''||v>=0){if(S.ten===2)S.loan=Math.round(v)||0;else S.rent=Math.round(v)||0;draw(true)}});
 $('fuel').innerHTML=FUEL.map((f,i)=>`<button type="button" data-i="${i}">${f.n}</button>`).join('');
 $('fuel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.fuel=+b.dataset.i;S.cons=FUEL[S.fuel].c;draw()});
@@ -588,7 +643,7 @@ const inRing=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){co
 const islOf=c=>{const [x,y]=prjI(c.isl,c.ll);let k=IRAW.findIndex((r,i)=>ISL[i][1]===c.isl&&inRing(x,y,r));if(k<0){let bd=1e9;IRAW.forEach((r,i)=>{if(ISL[i][1]!==c.isl)return;r.forEach(([px,py])=>{const d=(px-x)**2+(py-y)**2;if(d<bd){bd=d;k=i}})})}return k};
 const distOf=c=>{const [x,y]=prj(c.ll);const k=RINGS.findIndex(rs=>rs.some(r=>inRing(x,y,r)));if(k>=0)return k;let best=0,bd=1e9;RINGS.forEach((rs,i)=>rs.forEach(r=>r.forEach(([px,py])=>{const d=(px-x)**2+(py-y)**2;if(d<bd){bd=d;best=i}})));return best};
 $('map').innerHTML=DIST.map(([n,d],i)=>`<path d="${d}" data-i="${i}"><title>Distrito ${({Porto:'do',Guarda:'da'}[n]||'de')} ${n}: clica para ver ${n}</title></path>`).join('')+Object.values(BOX).map(b=>`<rect class="ibox" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="18"/><text class="ilbl" x="${b.x+20}" y="${b.y+40}">${b.t}</text>`).join('')+ISL.map(([n,g,cap],i)=>`<path class="isl${cap?'':' no'}" d="${IPATH[i]}" data-k="${i}"><title>${n}${cap?': clica para ver '+C.find(c=>c.id===cap).n:''}</title></path>`).join('')+ISL.map(([n],i)=>ILB[n]?`<text class="inm" data-k="${i}" x="${(ICEN[i][0]+ILB[n][0]).toFixed(1)}" y="${(ICEN[i][1]+ILB[n][1]).toFixed(1)}" text-anchor="${ILB[n][2]}">${n}</text>`:'').join('')+'<g id="pins"></g>';
-$('map').addEventListener('click',e=>{const p=e.target.closest('path');if(!p)return;const id=p.dataset.k!=null?ISL[+p.dataset.k][2]:CAP[DIST[+p.dataset.i][0]];if(id){S.a=id;$('eA').hidden=true;$('qA').removeAttribute('aria-invalid');draw()}});
+$('map').addEventListener('click',e=>{const p=e.target.closest('path');if(!p)return;const id=p.dataset.k!=null?ISL[+p.dataset.k][2]:CAP[DIST[+p.dataset.i][0]];if(id){S.a=id;goAns();$('eA').hidden=true;$('qA').removeAttribute('aria-invalid');draw()}});
 function drawMap(A,B){
  const da=A.isl?-1:distOf(A),db=B&&!B.isl?distOf(B):-1;
  const ka=A.isl?islOf(A):-1,kb=B&&B.isl?islOf(B):-1;
@@ -686,11 +741,44 @@ function trnUI(el,c){
  $(el).innerHTML=`<span class="lbl">Transporte ${em(c)}</span><div class="note" style="margin:0 0 8px">Quantas pessoas usam cada passe e quantos carros tem a casa. Podes combinar várias opções.</div><div class="tl">${NET[c.net].map((o,i)=>`<div class="trow ${t[i]?'on':''}"><div class="tn"><span>${o.n}</span><small>${o.car?'≈ '+Math.round(carFuel(c)+carFix(c))+' € por carro':o.p+' € por pessoa'+(o.fam&&a+k>=3?' · máx. 2 por casa (Família)':'')}</small>${t[i]?`<small class="td">${o.d}</small>`:''}</div><div class="step"><button type="button" data-c="${c.id}" data-i="${i}" data-d="-1" aria-label="Menos ${o.n}" ${t[i]?'':'disabled'}>−</button><output aria-live="polite">${t[i]}</output><button type="button" data-c="${c.id}" data-i="${i}" data-d="1" aria-label="Mais ${o.n}" ${t[i]>=a?'disabled':''}>+</button></div></div>`).join('')}</div>`;
 }
 
+function verdictOf(r){
+ const inc=S.inc;if(!(inc>0))return {k:'none',t:'Escreve quanto ganhas',why:'',need:0};
+ const m=inc-r.total,eff=r.rent/inc,need=Math.ceil(Math.max(r.total/0.9,r.rent/0.4)/50)*50;
+ if(m<0)return {k:'no',t:'Não chega',why:`Faltam cerca de ${eur(-m)} por mês.`,need};
+ if(eff>0.4)return {k:'tight',t:'Fica apertado',why:`Sobram ${eur(m)}, mas a renda leva ${Math.round(eff*100)} % do rendimento (o recomendado é até um terço).`,need};
+ if(m<0.1*inc)return {k:'tight',t:'Fica apertado',why:`Sobram só ${eur(m)} por mês.`,need};
+ return {k:'ok',t:'Sim, consegues',why:`Sobram cerca de ${eur(m)} por mês.`,need};
+}
+function ansCol(c,r,mine){
+ const v=verdictOf(r),top=[...r.items].sort((x,y)=>y[1]-x[1]).slice(0,3),mx=top[0][1];
+ return `<div><div class="cname">${c.n}${mine?'':' <span class="note">(comparação)</span>'}</div><div class="vd ${v.k}">${v.t}</div>
+ <div class="big">${eur(r.total)}<small> por mês</small></div><div class="rng">Entre ${eur(r.lo)} e ${eur(r.hi)}, conforme o estilo de vida</div>
+ ${v.why?`<div class="why">${v.why}</div>`:''}
+ <div class="top3" aria-label="As três maiores despesas">${top.map(i=>`<div class="row ${i[2]||''}"><span>${i[0]}</span><div class="bar"><span style="width:${(i[1]/mx*100).toFixed(1)}%"></span></div><b>${eur(i[1])}</b></div>`).join('')}</div>
+ ${v.k==='no'||v.k==='tight'?`<div class="need">Para viver aqui com folga: cerca de <strong>${eur(v.need)}</strong> líquidos por mês.</div>`:''}</div>`;
+}
+function rowsCol(c,r,max){
+ return `<div><div class="cname">${c.n}</div><div class="tmode">${r.tr.label}</div><div style="margin-top:10px">${r.items.map(i=>`<div class="row ${i[2]||''}"><span>${i[0]}<small class="tag">${i[3]}</small></span><div class="bar"><span style="width:${(i[1]/max*100).toFixed(1)}%"></span></div><b>${eur(i[1])}</b></div>`).join('')}</div><div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><span><strong>Total</strong></span><span></span><b>${eur(r.total)}</b></div></div>`;
+}
 function col(c,r,max){
  return `<div><div class="cname">${c.n}</div><div class="big">${eur(r.total)}<small> /mês</small></div><div class="rng">Intervalo provável: ${eur(r.lo)} a ${eur(r.hi)}</div><div class="tmode">${r.tr.label}${S.kids?' · crianças viajam grátis':''}</div>${S.inc>0?`<div class="bal ${S.inc-r.total<0?'neg':''}">${S.inc-r.total>=0?'Sobram':'Faltam'} ${eur(Math.abs(S.inc-r.total))} por mês</div>`:''}
  <div style="margin-top:12px">${r.items.map(i=>`<div class="row ${i[2]||''}"><span>${i[0]}<small class="tag">${i[3]}</small></span><div class="bar"><span style="width:${(i[1]/max*100).toFixed(1)}%"></span></div><b>${eur(i[1])}</b></div>`).join('')}</div></div>`;
 }
 
+let wAll=false;
+function where(A,B){
+ const mine=S.ten!==0,L=C.map(c=>{const r=cost(c,mine);return {c,r,v:verdictOf(r)}});
+ const inc=S.inc>0;
+ L.sort((x,y)=>x.r.total-y.r.total);
+ const n=k=>L.filter(x=>x.v.k===k).length;
+ const who=hhIdx()>=0?HH[hhIdx()][0].toLowerCase():hhTxt();
+ $('wLead').innerHTML=inc?`Com <strong>${eur(S.inc)}</strong> por mês (${who}), vives com folga em <strong>${n('ok')}</strong> concelhos, apertado em <strong>${n('tight')}</strong> e não chega em <strong>${n('no')}</strong>. Os mais baratos primeiro:`:`Escreve quanto ganhas para ver onde chega. Os concelhos mais baratos primeiro:`;
+ const show=wAll?L:L.slice(0,10);
+ $('wList').classList.toggle('all',wAll);
+ $('wList').innerHTML=show.map(x=>`<button type="button" class="row ${x.c.id===A.id||(B&&x.c.id===B.id)?'on':''}" data-id="${x.c.id}"><span>${x.c.n}</span>${inc?`<span class="pill ${x.v.k}">${x.v.t}</span>`:'<span></span>'}<b>${eur(x.r.total)}</b></button>`).join('');
+ $('wMore').textContent=wAll?'Mostrar só os 10 primeiros':'Ver os 308 concelhos';
+}
+const goAns=()=>setTimeout(()=>$('ans').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),0);
 function draw(typing){
  const A=C.find(c=>c.id===S.a)||C[0],B=C.find(c=>c.id===S.b&&c.id!==A.id);
  $('cityA').value=A.id;$('cityB').value=B?B.id:'';
@@ -698,7 +786,7 @@ function draw(typing){
  if(document.activeElement!==$('qB')&&$('eB').hidden)$('qB').value=B?B.n:'';
  [['ppl','ppl'],['kids','kids'],['gas','gas'],['ten','ten']].forEach(([el,k])=>$(el).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S[k])));
  $('typ').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===S.typ));
- {const od=odd(),n=$('areaN'),[lo,hi]=TR[S.typ];n.textContent=od?`Um ${TYP[S.typ][0]} com ${S.area} m² é pouco comum (o habitual é entre ${lo} e ${hi} m²). A renda é uma aproximação, com margem de erro maior.`:'Escolhe uma tipologia ou escreve a área exata.';n.classList.toggle('warn',od)}
+ {const od=odd(),n=$('areaN'),[lo,hi]=TR[S.typ];n.textContent=od?`Um ${TYP[S.typ][0]} com ${S.area} m² é pouco comum (o habitual é entre ${lo} e ${hi} m²). A renda é uma aproximação, com margem de erro maior.`:'';n.classList.toggle('warn',od)}
  if(!typing){$('area').value=S.area;$('inc').value=S.inc}
  $('tCity').textContent=em(A);
  drawMap(A,B);
@@ -721,7 +809,8 @@ function draw(typing){
  $('hvN').textContent=S.ten===0?'Deixa vazio para usar a renda mediana do INE.':S.ten===2?'Soma também condomínio, seguro e IMI (estimativa).':'';
  if(S.ten===1)$('hvN').textContent='';
  const max=Math.max(...ra.items.map(i=>i[1]),...(rb?rb.items.map(i=>i[1]):[]));
- $('out').innerHTML=col(A,ra,max)+(rb?col(B,rb,max):'');
+ $('out').innerHTML=ansCol(A,ra,true)+(rb?ansCol(B,rb,false):'');
+ $('rows').innerHTML=rowsCol(A,ra,max)+(rb?rowsCol(B,rb,max):'');
  if(rb){
   const d=ra.total-rb.total;
   $('verdict').textContent=Math.abs(d)<10?`${A.n} e ${B.n} custam praticamente o mesmo.`:
@@ -730,12 +819,13 @@ function draw(typing){
  }else $('verdict').textContent='';
  const area=S.area;
  $('facts').innerHTML=`<span>Renda mediana: <strong>${pm2(A).toFixed(2).replace('.',',')} €/m²</strong> (mediana dos ${['T0 e T1','T0 e T1','T2','T3','T4 ou mais','T4 ou mais'][S.typ]} ${em(A)}) × ${area} m²</span>${S.inc>0?`${ra.rent>0?`<span>Taxa de esforço (${S.ten===2?'prestação':'renda'} ÷ rendimento): <strong>${Math.round(ra.rent/S.inc*100)}%</strong>${ra.rent/S.inc>1/3?' (acima de um terço, o limite habitualmente recomendado)':''}</span>`:''}`:''}${S.ten===0?`<span>Para a renda não passar de um terço do rendimento: <strong>${eur(ra.rent*3)}</strong> líquidos por mês</span>`:''}`;
- const rm=Math.max(...C.map(pm2));
- $('rArea').textContent=S.area;
- $('rank').innerHTML=[...C].sort((x,y)=>pm2(y)-pm2(x)).map(c=>`<div class="row ${c.id===A.id||(B&&c.id===B.id)?'on':''}"><span>${c.n}</span><div class="bar"><span style="width:${(pm2(c)/rm*100).toFixed(1)}%"></span></div><b>${eur(pm2(c)*S.area)}</b></div>`).join('');
+ {const hi=hhIdx();$('hh').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===hi));$('hhN').textContent=hi<0?`${hhTxt()}, definido em «Afinar o cálculo».`:''}
+ where(A,B);
  try{localStorage.setItem('cdv',JSON.stringify(S))}catch(e){}
 }
 draw();
+$('wMore').addEventListener('click',()=>{wAll=!wAll;draw()});
+$('wList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;S.a=b.dataset.id;$('eA').hidden=true;$('qA').removeAttribute('aria-invalid');draw();goAns()});
 
 /* ---- link da simulação ---- */
 function enc(){const A=C.find(c=>c.id===S.a)||C[0],B=C.find(c=>c.id===S.b&&c.id!==A.id);
@@ -783,7 +873,7 @@ function report(){
  y=750;
  const block=(c,r,label)=>{T(40,y,c.n+(c.isl?' ('+(c.isl==='acores'?'Açores':'Madeira')+')':''),13,1);T(555-wa(eur(r.total)+' /mês').length*6.2,y,eur(r.total)+' /mês',13,1,'0.0 0.25 0.53');nl(15);
   T(40,y,'Intervalo provável: '+eur(r.lo)+' a '+eur(r.hi)+' · '+r.tr.label+(label?' · '+label:''),9,0,'0.4 0.4 0.45');nl(13);
-  if(S.inc>0){const d=S.inc-r.total;T(40,y,(d>=0?'Sobram ':'Faltam ')+eur(Math.abs(d))+' por mês',9.5,1,d>=0?'0.1 0.45 0.25':'0.75 0.15 0.1');nl(14)}
+  if(S.inc>0){const v=verdictOf(r);wrap(v.t+'. '+v.why,100).forEach(l=>{T(40,y,l,9.5,1,v.k==='ok'?'0.1 0.45 0.25':v.k==='no'?'0.75 0.15 0.1':'0.55 0.4 0.0');nl(13)});nl(2)}
   nl(4);r.items.forEach((it,i)=>{if(i%2===0)R(36,y-4,523,15,'0.95 0.96 0.98');T(42,y,it[0],10);T(260,y,it[3],8,0,'0.45 0.45 0.5');const v=eur(it[1]);T(553-wa(v).length*5.6,y,v,10,1);nl(15)});
   nl(16)};
  block(A,ra,'');if(rb)block(B,rb,S.ten?'renda mediana, para comparar':'');
